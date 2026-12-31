@@ -66,6 +66,7 @@ import io.github.nemynew.expressiveweather.ui.screens.SettingsDataHolder
 import io.github.nemynew.expressiveweather.ui.radar.RadarCardSection
 import io.github.nemynew.expressiveweather.ui.radar.RadarTileHttpClient
 import io.github.nemynew.expressiveweather.theme.ThemeMode
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -1054,7 +1055,7 @@ fun MainScreen(
                     }
 
                     // 巨大な気温と天気が画面上部コンパクトヘッダーへとシームレスに変形するスクロール距離（240dp）
-                    val collapseDistancePx = with(density) { 240.dp.toPx() }
+                    val collapseDistancePx = with(density) { (AppleWeatherTokens.HeaderExpandedHeight - AppleWeatherTokens.HeaderCollapsedHeight).toPx() }
                     val scrollProgress by remember {
                         derivedStateOf {
                             (scrollState.value.toFloat() / collapseDistancePx).coerceIn(0f, 1f)
@@ -1100,7 +1101,7 @@ fun MainScreen(
                             Spacer(
                                 modifier = Modifier
                                     .statusBarsPadding()
-                                    .height(314.dp)
+                                    .height(AppleWeatherTokens.HeaderExpandedHeight)
                             )
 
                             // キャッシュ・古いデータ表示時の上部ステータスピルバッジ

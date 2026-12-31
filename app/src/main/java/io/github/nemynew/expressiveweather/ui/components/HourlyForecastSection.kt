@@ -2,9 +2,9 @@ package io.github.nemynew.expressiveweather.ui.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -32,13 +32,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.nemynew.expressiveweather.data.HourlyForecast
 import io.github.nemynew.expressiveweather.data.TemperatureUnit
 import io.github.nemynew.expressiveweather.theme.WeatherAtmosphereTheme
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
 
 /**
  * 時間ごと天気予報セクション (HourlyForecastSection):
@@ -63,7 +64,7 @@ fun HourlyForecastSection(
     val cardBorder = getFrostedCardBorder(isFrostedGlassEnabled, isDark)
     val isSnowing = condition == io.github.nemynew.expressiveweather.data.WeatherCondition.SNOW
 
-    val cardShape = RoundedCornerShape(28.dp)
+    val cardShape = RoundedCornerShape(AppleWeatherTokens.CardRadius)
     Card(
         shape = cardShape,
         colors = CardDefaults.cardColors(containerColor = cardColor),
@@ -76,7 +77,7 @@ fun HourlyForecastSection(
                 isSnowing = isSnowing,
                 isDark = atmosphere.isDark,
                 shape = SnowTileShape.ROUNDED_RECT,
-                cornerRadiusDp = 28.dp,
+                cornerRadiusDp = AppleWeatherTokens.CardRadius,
                 seed = 101
             )
             .then(
@@ -130,18 +131,9 @@ private fun HourlyCard(
     temperatureUnit: TemperatureUnit,
     onClick: () -> Unit
 ) {
-    val scale by animateFloatAsState(
-        targetValue = if (isSelected) 1.04f else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessLow
-        ),
-        label = "HourlyScale"
-    )
-
-    // デバイステーマカラー追従: 選択時は primaryContainer、非選択時は surfaceContainerHighest (完全不透明)
-    val selectedContainerColor = MaterialTheme.colorScheme.primaryContainer
-    val normalContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest
+    // A single content panel: no separate opaque tile behind every hour.
+    val selectedContainerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)
+    val normalContainerColor = Color.Transparent
 
     val containerColor by animateColorAsState(
         targetValue = if (isSelected) selectedContainerColor else normalContainerColor,
@@ -151,13 +143,13 @@ private fun HourlyCard(
 
     val strings = io.github.nemynew.expressiveweather.data.LocalAppStrings.current
     Surface(
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(16.dp),
         color = containerColor,
         border = null, // 枠線完全削除
         modifier = Modifier
             .width(56.dp)
-            .scale(scale)
-            .clickable(
+            .selectable(
+                selected = isSelected,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick
@@ -170,7 +162,7 @@ private fun HourlyCard(
         ) {
             // 時刻ラベル (例: 現在, 10:00)
             val timeColor = if (isSelected) {
-                MaterialTheme.colorScheme.onPrimaryContainer
+                MaterialTheme.colorScheme.onSurface
             } else {
                 MaterialTheme.colorScheme.onSurfaceVariant
             }
@@ -182,7 +174,7 @@ private fun HourlyCard(
             Text(
                 text = displayTime,
                 style = MaterialTheme.typography.labelMedium,
-                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                 color = timeColor,
                 fontSize = 12.sp
             )
@@ -203,14 +195,14 @@ private fun HourlyCard(
 
             // 気温 (統一フォントサイズ 15sp)
             val tempColor = if (isSelected) {
-                MaterialTheme.colorScheme.onPrimaryContainer
+                MaterialTheme.colorScheme.onSurface
             } else {
                 MaterialTheme.colorScheme.onSurface
             }
             Text(
                 text = "${temperatureUnit.convert(item.tempC)}°",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Medium,
                 color = tempColor,
                 fontSize = 15.sp
             )

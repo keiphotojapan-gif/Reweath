@@ -18,6 +18,14 @@ object AppleWeatherTokens {
     val CardRadius = 24.dp
     val ControlRadius = 16.dp
     val MinimumTouch = 44.dp
+    // Reweath Android adaptations, not Apple-defined numeric constants.
+    val ScreenInset = 16.dp
+    val ToolbarHeight = 56.dp
+    val ToolbarControl = 48.dp
+    val ToolbarInset = 4.dp
+    val ToolbarGap = 8.dp
+    val HeaderExpandedHeight = 288.dp
+    val HeaderCollapsedHeight = 78.dp
     const val AnimationInMillis = 180
     const val AnimationOutMillis = 120
 }

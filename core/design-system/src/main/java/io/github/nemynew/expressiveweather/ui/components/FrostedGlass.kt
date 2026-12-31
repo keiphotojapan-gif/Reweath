@@ -47,11 +47,10 @@ fun getFrostedCardColor(
     val surfaceColor = if (isDark) colorScheme.surfaceContainerHigh else colorScheme.surfaceContainer
     return if (isFrosted) {
         val baseOpacity = LocalFrostedGlassOpacity.current.coerceIn(0.40f, 0.95f)
-        val liquidAvailable = LocalWeatherGlassSources.current != null && supportsLiquidWeatherGlass(Build.VERSION.SDK_INT)
-        val baseAlpha = (frostedAlpha ?: if (isDark) (baseOpacity - 0.04f) else baseOpacity)
-        val resolvedAlpha = (if (liquidAvailable) baseAlpha * 0.78f else baseAlpha).coerceIn(0.36f, 0.96f)
+        // Content material remains readable and independent of refraction support.
+        val resolvedAlpha = (frostedAlpha ?: if (isDark) baseOpacity - 0.04f else baseOpacity).coerceIn(0.36f, 0.96f)
         // テーマカラーをブレンドした上質なすりガラス半透明（視認性と透過感のバランスを維持）
-        val tintFactor = if (isDark) 0.14f else 0.10f
+        val tintFactor = if (isDark) 0.06f else 0.04f
         val r = surfaceColor.red * (1f - tintFactor) + themeColor.red * tintFactor
         val g = surfaceColor.green * (1f - tintFactor) + themeColor.green * tintFactor
         val b = surfaceColor.blue * (1f - tintFactor) + themeColor.blue * tintFactor
@@ -103,12 +102,13 @@ fun Modifier.frostedGlassEffect(
     isFrosted: Boolean,
     tintColor: Color = MaterialTheme.colorScheme.primary,
     blurRadius: Dp = 18.dp,
-    shape: Shape? = null
+    shape: Shape? = null,
+    role: WeatherGlassRole = WeatherGlassRole.Content
 ): Modifier {
     if (!isFrosted || hazeState == null) return this
     val isDark = io.github.nemynew.expressiveweather.theme.LocalDarkTheme.current
     val backdrop = LocalWeatherGlassSources.current?.find(hazeState)
-    if (backdrop != null && shape is CornerBasedShape && supportsLiquidWeatherGlass(Build.VERSION.SDK_INT)) {
+    if (backdrop != null && shape is CornerBasedShape && usesLiquidRefraction(Build.VERSION.SDK_INT, role)) {
         return this.liquidWeatherGlass(backdrop, shape, tintColor, blurRadius, isDark)
     }
     val base = if (shape != null) this.clip(shape) else this
@@ -119,7 +119,7 @@ fun Modifier.frostedGlassEffect(
                 blurRadius = blurRadius,
                 tints = listOf(
                     HazeTint(
-                        color = tintColor.copy(alpha = if (isDark) 0.12f else 0.06f)
+                        color = tintColor.copy(alpha = if (isDark) 0.06f else 0.03f)
                     )
                 )
             )

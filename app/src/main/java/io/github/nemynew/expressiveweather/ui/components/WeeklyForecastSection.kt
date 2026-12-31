@@ -47,6 +47,7 @@ import io.github.nemynew.expressiveweather.data.TemperatureUnit
 import io.github.nemynew.expressiveweather.data.getLocalizedDayLabel
 import io.github.nemynew.expressiveweather.data.getLocalizedLabel
 import io.github.nemynew.expressiveweather.theme.WeatherAtmosphereTheme
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
 import io.github.nemynew.expressiveweather.theme.currentAccentPalette
 
 /**
@@ -72,7 +73,7 @@ fun WeeklyForecastSection(
     val cardBorder = getFrostedCardBorder(isFrostedGlassEnabled, isDark)
     val isSnowing = condition == io.github.nemynew.expressiveweather.data.WeatherCondition.SNOW
 
-    val cardShape = RoundedCornerShape(32.dp)
+    val cardShape = RoundedCornerShape(AppleWeatherTokens.CardRadius)
     Card(
         shape = cardShape,
         colors = CardDefaults.cardColors(containerColor = cardColor),
@@ -85,7 +86,7 @@ fun WeeklyForecastSection(
                 isSnowing = isSnowing,
                 isDark = atmosphere.isDark,
                 shape = SnowTileShape.ROUNDED_RECT,
-                cornerRadiusDp = 32.dp,
+                cornerRadiusDp = AppleWeatherTokens.CardRadius,
                 seed = 102
             )
     ) {

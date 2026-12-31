@@ -48,6 +48,7 @@ import io.github.nemynew.expressiveweather.data.WeatherData
 import io.github.nemynew.expressiveweather.data.getLocalizedLabel
 import io.github.nemynew.expressiveweather.data.localizedName
 import io.github.nemynew.expressiveweather.theme.GoogleSansFlex
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
 import io.github.nemynew.expressiveweather.theme.GoogleSansFlexHeroTemp
 import io.github.nemynew.expressiveweather.theme.WeatherAtmosphereTheme
 import dev.chrisbanes.haze.HazeState
@@ -92,8 +93,8 @@ fun MorphingWeatherHeader(
     val statusBarTopPx = with(density) { statusBarTopDp.toPx() }
 
     // ヘッダーの全体の高さ（展開時: 約314dp + statusBar, 折りたたみ時: 約78dp + statusBar）
-    val expandedContentHeightDp = 314.dp
-    val collapsedContentHeightDp = 78.dp
+    val expandedContentHeightDp = AppleWeatherTokens.HeaderExpandedHeight
+    val collapsedContentHeightDp = AppleWeatherTokens.HeaderCollapsedHeight
     val currentContentHeightDp = expandedContentHeightDp - (expandedContentHeightDp - collapsedContentHeightDp) * easedProgress
     val totalHeightDp = statusBarTopDp + currentContentHeightDp
 
@@ -190,7 +191,7 @@ fun MorphingWeatherHeader(
                 Text(
                     text = cityName,
                     fontFamily = GoogleSansFlex,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     fontSize = cityFontSizeSp.sp,
                     color = Color.White,
                     textAlign = TextAlign.Center,
@@ -224,8 +225,8 @@ fun MorphingWeatherHeader(
                 Text(
                     text = conditionName,
                     fontFamily = GoogleSansFlex,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Medium,
+                    fontSize = 20.sp,
                     color = Color.White.copy(alpha = 0.95f),
                     textAlign = TextAlign.Center,
                     letterSpacing = 0.4.sp,
@@ -275,7 +276,7 @@ fun MorphingWeatherHeader(
                     text = "${currentTemp}°",
                     fontFamily = GoogleSansFlexHeroTemp,
                     fontSize = 42.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Medium,
                     color = Color.White,
                     letterSpacing = (-1).sp,
                     style = TextStyle(shadow = textShadow)
@@ -289,8 +290,8 @@ fun MorphingWeatherHeader(
                     Text(
                         text = strings.feelsLike(feelsLikeConverted),
                         fontFamily = GoogleSansFlex,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 25.sp,
+                        fontWeight = FontWeight.Medium,
+                        fontSize = 16.sp,
                         color = Color.White.copy(alpha = 0.95f),
                         letterSpacing = 0.3.sp,
                         style = TextStyle(shadow = textShadow)
@@ -302,8 +303,8 @@ fun MorphingWeatherHeader(
                         Text(
                             text = strings.high(maxTempConverted),
                             fontFamily = GoogleSansFlex,
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 25.sp,
+                            fontWeight = FontWeight.Medium,
+                            fontSize = 18.sp,
                             color = Color.White.copy(alpha = 0.95f),
                             letterSpacing = 0.2.sp,
                             style = TextStyle(shadow = textShadow)
@@ -311,8 +312,8 @@ fun MorphingWeatherHeader(
                         Text(
                             text = strings.low(minTempConverted),
                             fontFamily = GoogleSansFlex,
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 25.sp,
+                            fontWeight = FontWeight.Medium,
+                            fontSize = 18.sp,
                             color = Color.White.copy(alpha = 0.90f),
                             letterSpacing = 0.2.sp,
                             style = TextStyle(shadow = textShadow)
@@ -341,7 +342,7 @@ fun MorphingWeatherHeader(
                 constraints.copy(minWidth = 0, maxWidth = cityMaxW, minHeight = 0)
             )
 
-            val condMaxW = ((width - leftMarginPx - rightMarginPx - placeableCompactTemp.width - 12.dp.roundToPx()) / (26.5f / 24f)).roundToInt().coerceAtLeast(100)
+            val condMaxW = ((width - leftMarginPx - rightMarginPx - placeableCompactTemp.width - 12.dp.roundToPx()) / (22f / 20f)).roundToInt().coerceAtLeast(100)
             val placeableCondition = measurables[2].measure(
                 constraints.copy(minWidth = 0, maxWidth = minOf(width - leftMarginPx - rightMarginPx, condMaxW).coerceAtLeast(100), minHeight = 0)
             )
@@ -398,7 +399,7 @@ fun MorphingWeatherHeader(
                 val condCollapsedY = (statusBarTopPx + 28.5.dp.toPx()).roundToInt()
                 val condY = (condExpandedY + (condCollapsedY - condExpandedY) * easedProgress).roundToInt()
 
-                val condScale = 1.0f + ((26.5f / 24f) - 1.0f) * easedProgress
+                val condScale = 1.0f + ((22f / 20f) - 1.0f) * easedProgress
 
                 placeableCondition.placeRelativeWithLayer(condX, condY) {
                     scaleX = condScale
@@ -443,7 +444,7 @@ fun MorphingWeatherHeader(
                 // スクロール初期 (0%〜25%) で自然にフェードアウト
                 val subInfoAlpha = (1.0f - (progress / 0.25f)).coerceIn(0f, 1f)
                 if (subInfoAlpha > 0f) {
-                    val subInfoExpandedY = (statusBarTopPx + 224.dp.toPx()).roundToInt()
+                    val subInfoExpandedY = (statusBarTopPx + 210.dp.toPx()).roundToInt()
                     val subInfoX = (width - placeableSubInfo.width) / 2
                     val subInfoY = (subInfoExpandedY - (progress * 26.dp.toPx())).roundToInt()
                     placeableSubInfo.placeRelativeWithLayer(subInfoX, subInfoY) {

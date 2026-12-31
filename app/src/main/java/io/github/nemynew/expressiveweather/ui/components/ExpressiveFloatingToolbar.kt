@@ -9,6 +9,7 @@ import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
@@ -20,9 +21,9 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -92,6 +93,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -103,6 +105,7 @@ import io.github.nemynew.expressiveweather.data.LocalAppLanguage
 import io.github.nemynew.expressiveweather.data.LocalAppStrings
 import io.github.nemynew.expressiveweather.data.localizedName as dataLocalizedName
 import io.github.nemynew.expressiveweather.theme.GoogleSansFlex
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
 import io.github.nemynew.expressiveweather.ui.haptics.ExpressiveHapticPattern
 import io.github.nemynew.expressiveweather.ui.haptics.LocalExpressiveHaptics
 import kotlinx.coroutines.delay
@@ -126,41 +129,28 @@ fun City.localizedName(language: AppLanguage): String = this.dataLocalizedName(l
  */
 @Composable
 fun Modifier.m3eBouncyClick(
-    scaleDown: Float = 0.94f,
+    scaleDown: Float = 0.97f,
     overshootScale: Float = 1.0f,
     hapticPattern: ExpressiveHapticPattern = ExpressiveHapticPattern.EXPRESSIVE_BOUNCE,
     onClick: () -> Unit
 ): Modifier {
-    val scale = remember { Animatable(1f) }
-    val scope = rememberCoroutineScope()
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) scaleDown.coerceIn(0.94f, 0.99f) else 1f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioNoBouncy,
+            stiffness = if (pressed) 700f else 420f
+        ),
+        label = "GlassPress"
+    )
     val expressHaptics = LocalExpressiveHaptics.current
     val currentOnClick by rememberUpdatedState(onClick)
 
     return this
-        .scale(scale.value)
-        .clickable(
-            interactionSource = remember { MutableInteractionSource() },
-            indication = null
-        ) {
+        .scale(scale)
+        .clickable(interactionSource = interaction, indication = null) {
             expressHaptics.play(hapticPattern)
-            scope.launch {
-                // 指で軽く押された自然な沈み込み
-                scale.animateTo(
-                    targetValue = scaleDown.coerceIn(0.92f, 0.98f),
-                    animationSpec = spring(
-                        dampingRatio = Spring.DampingRatioNoBouncy,
-                        stiffness = 1200f
-                    )
-                )
-                // 余計なオーバーシュートやプルプルした振動を残さず、スッと品よく定位置（1f）に復帰
-                scale.animateTo(
-                    targetValue = 1f,
-                    animationSpec = spring(
-                        dampingRatio = Spring.DampingRatioLowBouncy,
-                        stiffness = Spring.StiffnessMediumLow
-                    )
-                )
-            }
             currentOnClick()
         }
 }
@@ -222,32 +212,29 @@ fun ExpressiveFloatingToolbar(
         stiffness = 500f
     )
 
-    // --- カラーパレット（デバイスカラー / MaterialTheme.colorScheme / Dynamic Color に完全対応） ---
-    // ユーザーリクエスト：「外側カプセルもExpressiveColorでもう少し色がついているようなかんじに」
-    // 外枠カプセル：白・グレーではなく、テーマの Expressive Color（primaryContainer）をブレンドしてしっかり色づけ
+    // Neutral floating navigation; accent color remains reserved for selections/actions.
     val frostedOpacity = LocalFrostedGlassOpacity.current.coerceIn(0.40f, 0.95f)
     val useFrostedBlur = isFrostedGlassEnabled && hazeState != null
+    val hasRefraction = LocalWeatherGlassSources.current?.find(hazeState) != null &&
+        usesLiquidRefraction(android.os.Build.VERSION.SDK_INT, WeatherGlassRole.Navigation)
     val capsuleAlpha = when {
-        !isFrostedGlassEnabled -> 0.96f
-        activeToolbarMode == ToolbarMode.NORMAL -> if (LocalWeatherGlassSources.current != null && supportsLiquidWeatherGlass(android.os.Build.VERSION.SDK_INT)) (frostedOpacity * 0.70f).coerceAtLeast(0.40f) else frostedOpacity
-        else -> (frostedOpacity + 0.14f).coerceAtMost(0.92f)
+        !useFrostedBlur -> 1f
+        activeToolbarMode != ToolbarMode.NORMAL -> (frostedOpacity + 0.14f).coerceAtMost(0.96f)
+        hasRefraction -> (frostedOpacity - (0.95f - frostedOpacity) * 0.8f).coerceIn(0.24f, 0.95f)
+        else -> frostedOpacity
     }
     val capsuleContainerColor = lerp(
         colorScheme.surfaceContainerHigh,
         colorScheme.primaryContainer,
-        if (isDark) 0.38f else 0.45f
+        if (isDark) 0.06f else 0.04f
     ).copy(alpha = capsuleAlpha)
-
-    val capsuleBorderColor = lerp(
-        colorScheme.outlineVariant,
-        colorScheme.primary,
-        0.25f
-    ).copy(alpha = if (isDark) 0.25f else 0.18f)
-
     val pillContainerColor = colorScheme.primaryContainer
     val pillContentColor = colorScheme.onPrimaryContainer
-    val settingsContainerColor = colorScheme.primary
-    val fabContentColor = colorScheme.onPrimary
+    val controlFillColor = if (useFrostedBlur) colorScheme.onSurface.copy(alpha = 0.07f)
+        else colorScheme.surfaceContainerHighest
+    val controlContentColor = colorScheme.onSurface
+    val settingsContainerColor = capsuleContainerColor
+    val fabContentColor = controlContentColor
 
     // 検索モードに入った時に自動でフォーカス
     LaunchedEffect(activeToolbarMode) {
@@ -266,17 +253,17 @@ fun ExpressiveFloatingToolbar(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 6.dp), // 影が下端でクリップされないよう調整
+            .padding(horizontal = AppleWeatherTokens.ScreenInset, vertical = 6.dp), // 影が下端でクリップされないよう調整
         contentAlignment = Alignment.BottomCenter
     ) {
         val totalWidth = maxWidth
-        val fabSize = 64.dp
-        val spacing = 10.dp
-        val normalToolbarWidth = (totalWidth - fabSize - spacing).coerceIn(180.dp, 320.dp)
+        val fabSize = AppleWeatherTokens.ToolbarHeight
+        val spacing = AppleWeatherTokens.ToolbarGap
+        val normalToolbarWidth = (totalWidth - fabSize - spacing).coerceIn(0.dp, 320.dp)
         val expandedToolbarWidth = totalWidth
 
         val animatedCornerRadius by animateDpAsState(
-            targetValue = if (activeToolbarMode == ToolbarMode.SAVED_CITIES) 28.dp else 32.dp,
+            targetValue = if (activeToolbarMode == ToolbarMode.SAVED_CITIES) AppleWeatherTokens.CardRadius else AppleWeatherTokens.ToolbarHeight / 2f,
             animationSpec = expressiveSpringDp,
             label = "ToolbarCornerRadius"
         )
@@ -293,12 +280,12 @@ fun ExpressiveFloatingToolbar(
                 exit = fadeOut(spring(stiffness = Spring.StiffnessMediumLow)) +
                         shrinkVertically(shrinkTowards = Alignment.Bottom, animationSpec = spring(stiffness = Spring.StiffnessMediumLow))
             ) {
-                val searchPopupShape = RoundedCornerShape(28.dp)
+                val searchPopupShape = RoundedCornerShape(AppleWeatherTokens.CardRadius)
                 Surface(
                     shape = searchPopupShape,
                     color = capsuleContainerColor,
                     shadowElevation = if (useFrostedBlur) 0.dp else 4.dp,
-                    border = BorderStroke(1.dp, capsuleBorderColor),
+                    border = null,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 10.dp)
@@ -458,14 +445,16 @@ fun ExpressiveFloatingToolbar(
                     shape = mainCapsuleShape,
                     color = capsuleContainerColor,
                     shadowElevation = if (useFrostedBlur) 0.dp else 3.dp, // フロストぼかし時は不自然な影クリップを防止
-                    border = BorderStroke(1.dp, capsuleBorderColor),
+                    border = null,
                     modifier = Modifier
                         .wrapContentSize()
                         .frostedGlassEffect(
                             hazeState = hazeState,
                             isFrosted = useFrostedBlur,
-                            blurRadius = 24.dp,
-                            shape = mainCapsuleShape
+                            tintColor = colorScheme.surface,
+                            blurRadius = 12.dp,
+                            shape = mainCapsuleShape,
+                            role = if (activeToolbarMode == ToolbarMode.SAVED_CITIES) WeatherGlassRole.Content else WeatherGlassRole.Navigation
                         )
                         .then(
                             if (activeToolbarMode == ToolbarMode.SAVED_CITIES) {
@@ -879,8 +868,8 @@ fun ExpressiveFloatingToolbar(
                         // ==================== 【通常時 ↔ 検索時のコンテナ変形（左右モーフィング）】 ====================
                         // 添付画像の下側（通常） ↔ 上側（検索）を流れるような幾何学的モーフィングで実現
                         val isSearch = activeToolbarMode == ToolbarMode.SEARCH
-                        val circleSize = 54.dp
-                        val innerSpacing = 8.dp
+                        val circleSize = AppleWeatherTokens.ToolbarControl
+                        val innerSpacing = AppleWeatherTokens.ToolbarGap / 2f
 
                         val targetBarWidth = if (isSearch) totalWidth else normalToolbarWidth
                         val currentBarWidth by animateDpAsState(
@@ -891,24 +880,21 @@ fun ExpressiveFloatingToolbar(
 
                         BoxWithConstraints(
                             modifier = Modifier
-                                .width(currentBarWidth)
-                                .height(64.dp)
-                                .padding(5.dp)
+                                .width(currentBarWidth.coerceIn(0.dp, totalWidth))
+                                .height(AppleWeatherTokens.ToolbarHeight)
+                                .padding(AppleWeatherTokens.ToolbarInset)
                         ) {
-                            val totalInnerWidth = maxWidth
-                            val expandedItemWidth = (totalInnerWidth - circleSize - innerSpacing).coerceAtLeast(circleSize)
-
-                            val leftWidth by animateDpAsState(
-                                targetValue = if (isSearch) circleSize else expandedItemWidth,
-                                animationSpec = expressiveSpringDp,
-                                label = "LeftMorphWidth"
+                            // One animated fraction: both widths always sum to the available space.
+                            val availableWidth = (maxWidth - innerSpacing).coerceAtLeast(0.dp)
+                            val compactWidth = circleSize.coerceAtMost(availableWidth / 2f)
+                            val morphProgress by animateFloatAsState(
+                                targetValue = if (isSearch) 1f else 0f,
+                                animationSpec = expressiveSpringFloat,
+                                label = "ToolbarMorphProgress"
                             )
-
-                            val rightWidth by animateDpAsState(
-                                targetValue = if (isSearch) expandedItemWidth else circleSize,
-                                animationSpec = expressiveSpringDp,
-                                label = "RightMorphWidth"
-                            )
+                            val leftWidth = availableWidth - compactWidth -
+                                (availableWidth - compactWidth * 2f) * morphProgress.coerceIn(0f, 1f)
+                            val rightWidth = availableWidth - leftWidth
 
                             Row(
                                 modifier = Modifier.fillMaxSize(),
@@ -918,7 +904,7 @@ fun ExpressiveFloatingToolbar(
                                 // 左側パーツ：通常時は [ ✈ 東京 ^ ]、検索時は丸ボタン [ ✈ ]（タップでキャンセル）
                                 Surface(
                                     shape = CircleShape,
-                                    color = pillContainerColor,
+                                    color = controlFillColor,
                                     border = null,
                                     modifier = Modifier
                                         .width(leftWidth)
@@ -945,20 +931,24 @@ fun ExpressiveFloatingToolbar(
                                             ) {
                                                 Row(
                                                     verticalAlignment = Alignment.CenterVertically,
-                                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                                    modifier = Modifier.weight(1f)
                                                 ) {
                                                     Icon(
                                                         imageVector = Icons.Rounded.NearMe,
                                                         contentDescription = strings.savedCities,
-                                                        tint = pillContentColor,
+                                                        tint = controlContentColor,
                                                         modifier = Modifier.size(22.dp)
                                                     )
                                                     Text(
                                                         text = currentCity.localizedName(language),
+                                                        modifier = Modifier.weight(1f, fill = false),
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis,
                                                         style = MaterialTheme.typography.titleMedium,
-                                                        fontWeight = FontWeight.SemiBold,
-                                                        color = pillContentColor,
-                                                        fontSize = 16.sp,
+                                                        fontWeight = FontWeight.Medium,
+                                                        color = controlContentColor,
+                                                        fontSize = 17.sp,
                                                         fontFamily = GoogleSansFlex
                                                     )
                                                 }
@@ -966,7 +956,7 @@ fun ExpressiveFloatingToolbar(
                                                 Icon(
                                                     imageVector = Icons.Rounded.KeyboardArrowUp,
                                                     contentDescription = strings.savedCities,
-                                                    tint = pillContentColor,
+                                                    tint = controlContentColor,
                                                     modifier = Modifier.size(24.dp)
                                                 )
                                             }
@@ -974,7 +964,7 @@ fun ExpressiveFloatingToolbar(
                                             Icon(
                                                 imageVector = Icons.Rounded.NearMe,
                                                 contentDescription = strings.close,
-                                                tint = pillContentColor,
+                                                tint = controlContentColor,
                                                 modifier = Modifier.size(24.dp)
                                             )
                                         }
@@ -984,7 +974,7 @@ fun ExpressiveFloatingToolbar(
                                 // 右側パーツ：通常時は丸ボタン [ 🔍 ]、検索時は横長検索バー [ 🔍 aaaa | (✕) ]
                                 Surface(
                                     shape = CircleShape,
-                                    color = pillContainerColor,
+                                    color = controlFillColor,
                                     border = null,
                                     modifier = Modifier
                                         .width(rightWidth)
@@ -1005,7 +995,7 @@ fun ExpressiveFloatingToolbar(
                                             Icon(
                                                 imageVector = Icons.Rounded.Search,
                                                 contentDescription = strings.searchCityPlaceholder,
-                                                tint = pillContentColor,
+                                                tint = controlContentColor,
                                                 modifier = Modifier.size(24.dp)
                                             )
                                         } else {
@@ -1018,7 +1008,7 @@ fun ExpressiveFloatingToolbar(
                                                 Icon(
                                                     imageVector = Icons.Rounded.Search,
                                                     contentDescription = null,
-                                                    tint = pillContentColor,
+                                                    tint = controlContentColor,
                                                     modifier = Modifier.size(22.dp)
                                                 )
                                                 Spacer(modifier = Modifier.width(10.dp))
@@ -1030,11 +1020,11 @@ fun ExpressiveFloatingToolbar(
                                                     },
                                                     textStyle = TextStyle(
                                                         fontFamily = GoogleSansFlex,
-                                                        color = pillContentColor,
-                                                        fontSize = 16.sp,
-                                                        fontWeight = FontWeight.SemiBold
+                                                        color = controlContentColor,
+                                                        fontSize = 17.sp,
+                                                        fontWeight = FontWeight.Medium
                                                     ),
-                                                    cursorBrush = SolidColor(pillContentColor),
+                                                    cursorBrush = SolidColor(controlContentColor),
                                                     singleLine = true,
                                                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                                                     keyboardActions = KeyboardActions(onSearch = {
@@ -1044,8 +1034,8 @@ fun ExpressiveFloatingToolbar(
                                                         if (searchQuery.isEmpty()) {
                                                             Text(
                                                                 text = strings.searchCityPlaceholder,
-                                                                color = pillContentColor.copy(alpha = 0.65f),
-                                                                fontSize = 16.sp,
+                                                                color = controlContentColor.copy(alpha = 0.65f),
+                                                                fontSize = 17.sp,
                                                                 fontWeight = FontWeight.Medium,
                                                                 fontFamily = GoogleSansFlex
                                                             )
@@ -1061,7 +1051,7 @@ fun ExpressiveFloatingToolbar(
                                                     Icon(
                                                         imageVector = Icons.Rounded.Close,
                                                         contentDescription = strings.close,
-                                                        tint = pillContentColor,
+                                                        tint = controlContentColor,
                                                         modifier = Modifier
                                                             .size(22.dp)
                                                             .clip(CircleShape)
@@ -1096,12 +1086,20 @@ fun ExpressiveFloatingToolbar(
                             )
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(22.dp),
+                        shape = CircleShape,
                         color = settingsContainerColor,
-                        shadowElevation = 3.dp,
+                        shadowElevation = if (useFrostedBlur) 0.dp else 2.dp,
                         border = null,
                         modifier = Modifier
                             .size(fabSize)
+                            .frostedGlassEffect(
+                                hazeState = hazeState,
+                                isFrosted = useFrostedBlur,
+                                tintColor = colorScheme.surface,
+                                blurRadius = 12.dp,
+                                shape = CircleShape,
+                                role = WeatherGlassRole.Navigation
+                            )
                             .m3eBouncyClick {
                                 scope.launch {
                                     gearRotation.animateTo(
@@ -1118,7 +1116,7 @@ fun ExpressiveFloatingToolbar(
                                 contentDescription = strings.settingsTitle,
                                 tint = fabContentColor,
                                 modifier = Modifier
-                                    .size(28.dp)
+                                    .size(24.dp)
                                     .rotate(gearRotation.value)
                             )
                         }
