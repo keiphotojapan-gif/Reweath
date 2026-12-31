@@ -1,5 +1,7 @@
 package io.github.nemynew.expressiveweather.ui.components
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -122,7 +124,7 @@ fun AiWeatherSummaryCard(
         }
     }
 
-    val cardShape = RoundedCornerShape(28.dp)
+    val cardShape = RoundedCornerShape(AppleWeatherTokens.CardRadius)
     val cardColor = getFrostedCardColor(
         isFrosted = isFrostedGlassEnabled,
         isDark = atmosphere.isDark,

@@ -1,5 +1,7 @@
 package io.github.nemynew.expressiveweather.ui.screens
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -1244,7 +1246,7 @@ fun SetupScreen(
                                 }
                             },
                             enabled = !isLocating && !isCompletingSetup,
-                            shape = RoundedCornerShape(28.dp),
+                            shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = colorScheme.primary,
                                 contentColor = colorScheme.onPrimary
@@ -1407,7 +1409,7 @@ fun SetupScreen(
 
                     // 検索バー本体（通常時は「地名を検索して登録」ボタン、タップでせり上がりキーボード入力欄に変形）
                     Surface(
-                        shape = RoundedCornerShape(28.dp),
+                        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
                         color = colorScheme.surfaceContainerHigh,
                         shadowElevation = if (isSearchActive) 4.dp else 0.dp,
                         border = if (isSearchActive) {

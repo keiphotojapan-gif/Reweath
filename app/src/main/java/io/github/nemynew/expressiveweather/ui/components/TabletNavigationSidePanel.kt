@@ -1,5 +1,7 @@
 package io.github.nemynew.expressiveweather.ui.components
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -79,7 +81,7 @@ fun TabletNavigationRail(
     modifier: Modifier = Modifier
 ) {
     val colorScheme = MaterialTheme.colorScheme
-    val railBgColor = colorScheme.surfaceContainer
+    val railBgColor = colorScheme.surfaceContainerLow
     val buttonBgColor = colorScheme.surfaceContainerHighest
     val iconColor = colorScheme.onSurface
     val strings = LocalAppStrings.current
@@ -90,8 +92,8 @@ fun TabletNavigationRail(
             .fillMaxHeight(),
         shape = RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp),
         color = railBgColor,
-        tonalElevation = 4.dp,
-        shadowElevation = 6.dp
+        tonalElevation = 0.dp,
+        shadowElevation = 2.dp
     ) {
         Column(
             modifier = Modifier
@@ -108,11 +110,11 @@ fun TabletNavigationRail(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = CircleShape,
                     color = buttonBgColor,
                     modifier = Modifier
                         .size(48.dp)
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(CircleShape)
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
@@ -131,11 +133,11 @@ fun TabletNavigationRail(
 
                 // 2つ目のアイコン：地名追加・検索ボタン (📍+)
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = CircleShape,
                     color = buttonBgColor,
                     modifier = Modifier
                         .size(48.dp)
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(CircleShape)
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
@@ -155,11 +157,11 @@ fun TabletNavigationRail(
 
             // 下部: 設定ボタン (⚙️)
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = CircleShape,
                 color = buttonBgColor,
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(CircleShape)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -218,8 +220,8 @@ fun TabletNavigationDrawer(
     }
 
     val drawerBgColor = colorScheme.surfaceContainer
-    val cardItemBgColor = colorScheme.secondaryContainer
-    val cardItemTextColor = colorScheme.onSecondaryContainer
+    val cardItemBgColor = colorScheme.surfaceContainerHighest
+    val cardItemTextColor = colorScheme.onSurface
     val actionButtonBgColor = colorScheme.surfaceContainerHighest
     val actionButtonIconColor = colorScheme.onSurface
     val titleTextColor = colorScheme.onSurface
@@ -231,8 +233,8 @@ fun TabletNavigationDrawer(
             .fillMaxHeight(),
         shape = RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp),
         color = drawerBgColor,
-        tonalElevation = 8.dp,
-        shadowElevation = 16.dp
+        tonalElevation = 0.dp,
+        shadowElevation = 4.dp
     ) {
         Box(
             modifier = Modifier
@@ -596,13 +598,13 @@ fun TabletNavigationDrawer(
 
             // 6. 右下: 浮動設定ボタン (⚙️)
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = CircleShape,
                 color = actionButtonBgColor,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(16.dp)
-                    .size(46.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .size(AppleWeatherTokens.ToolbarControl)
+                    .clip(CircleShape)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -653,8 +655,8 @@ private fun CityPillCard(
     val countryName = city.country
 
     // 選択時はPrimaryContainer、通常時はSecondaryContainerでテーマに完全調和
-    val containerColor = if (isSelected) colorScheme.primaryContainer else colorScheme.secondaryContainer
-    val contentTextColor = if (isSelected) colorScheme.onPrimaryContainer else colorScheme.onSecondaryContainer
+    val containerColor = if (isSelected) colorScheme.primaryContainer else colorScheme.surfaceContainerHigh
+    val contentTextColor = if (isSelected) colorScheme.onPrimaryContainer else colorScheme.onSurface
 
     Surface(
         shape = RoundedCornerShape(20.dp),

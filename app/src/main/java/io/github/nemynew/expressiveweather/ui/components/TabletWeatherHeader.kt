@@ -1,5 +1,7 @@
 package io.github.nemynew.expressiveweather.ui.components
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -101,7 +103,7 @@ fun TabletWeatherHeader(
                     style = TextStyle(
                         fontFamily = MaterialTheme.typography.headlineLarge.fontFamily,
                         fontSize = tabletCityFontSize,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = Color.White,
                         shadow = shadow
                     )
@@ -112,7 +114,7 @@ fun TabletWeatherHeader(
                         shape = CircleShape,
                         color = if (isSaved) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.18f),
                         modifier = Modifier
-                            .size(34.dp)
+                            .size(AppleWeatherTokens.ToolbarControl)
                             .clip(CircleShape)
                             .clickable(onClick = onToggleSave)
                     ) {

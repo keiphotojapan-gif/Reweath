@@ -1,5 +1,7 @@
 package io.github.nemynew.expressiveweather.ui.components
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -108,7 +110,7 @@ fun PrecipitationNowcastCard(
         AppLanguage.JAPANESE -> "雨雲レーダーを開く"
     }
 
-    val cardShape = RoundedCornerShape(28.dp)
+    val cardShape = RoundedCornerShape(AppleWeatherTokens.CardRadius)
     Card(
         onClick = onCardClick,
         shape = cardShape,
@@ -123,7 +125,7 @@ fun PrecipitationNowcastCard(
                 isSnowing = isSnowing,
                 isDark = isDark,
                 shape = SnowTileShape.ROUNDED_RECT,
-                cornerRadiusDp = 28.dp,
+                cornerRadiusDp = AppleWeatherTokens.CardRadius,
                 seed = 103
             )
     ) {

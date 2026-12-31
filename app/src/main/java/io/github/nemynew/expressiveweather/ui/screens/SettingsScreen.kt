@@ -1,5 +1,9 @@
 package io.github.nemynew.expressiveweather.ui.screens
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
+import io.github.nemynew.expressiveweather.ui.components.WeatherNavigationBack
+
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -3350,7 +3354,7 @@ fun SettingsScreen(
                                 .padding(top = 12.dp, end = 16.dp, bottom = 16.dp)
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(28.dp),
+                                shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
                                 color = colorScheme.surface,
                                 tonalElevation = 1.dp,
                                 modifier = Modifier.fillMaxSize()
@@ -3539,20 +3543,14 @@ fun SettingsScreen(
                                         Text(
                                             text = screenTitle,
                                             style = MaterialTheme.typography.headlineMedium,
-                                            fontWeight = FontWeight.Bold
+                                            fontWeight = FontWeight.SemiBold
                                         )
                                     },
                                     navigationIcon = {
-                                        IconButton(
-                                            onClick = onBack,
-                                            modifier = Modifier.pressScaleEffect()
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                                contentDescription = strings.close,
-                                                tint = colorScheme.onSurface
-                                            )
-                                        }
+                                        WeatherNavigationBack(
+                                            contentDescription = strings.close,
+                                            onBack = onBack
+                                        )
                                     },
                                     colors = TopAppBarDefaults.topAppBarColors(
                                         containerColor = colorScheme.surface,
@@ -4029,7 +4027,7 @@ private fun ThemePresetHorizontalPicker(
     val colorScheme = MaterialTheme.colorScheme
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         color = colorScheme.surfaceContainer,
         tonalElevation = 0.dp
     ) {

@@ -103,7 +103,7 @@ fun <T> SingleChoiceDialog(
                 Text(cancelText)
             }
         },
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
     )
 }
@@ -156,7 +156,7 @@ fun ClearCacheConfirmationDialog(
                 Text(cancelText)
             }
         },
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         containerColor = colorScheme.surfaceContainerHigh
     )
 }
@@ -297,7 +297,7 @@ fun WeatherSimulationDialog(
                 Text(cancelText)
             }
         },
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
     )
 }
@@ -733,7 +733,7 @@ fun MoonPhaseSimulationDialog(
                 Text(closeText)
             }
         },
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         containerColor = colorScheme.surfaceContainerHigh
     )
 }
@@ -872,7 +872,7 @@ fun ThemePresetDialog(
                 Text(cancelText)
             }
         },
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         containerColor = colorScheme.surfaceContainerHigh
     )
 }
@@ -1487,7 +1487,7 @@ fun DataSourcesCreditsDialog(
                 )
             }
         },
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         containerColor = colorScheme.surfaceContainerHigh
     )
 }
@@ -1738,7 +1738,7 @@ fun OpenSourceLicenseDialog(
                 )
             }
         },
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         containerColor = colorScheme.surfaceContainerHigh
     )
 }
@@ -1931,7 +1931,7 @@ fun BackgroundLocationDisclosureDialog(
                 )
             }
         },
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         containerColor = colorScheme.surfaceContainerHigh
     )
 }
@@ -2135,7 +2135,7 @@ fun PrivacyPolicyDialog(
                 )
             }
         },
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         containerColor = colorScheme.surfaceContainerHigh
     )
 }
@@ -2525,7 +2525,7 @@ fun HapticShowcaseDialog(
                 )
             }
         },
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         containerColor = colorScheme.surfaceContainerHigh
     )
 }
