@@ -1,5 +1,7 @@
 package io.github.nemynew.expressiveweather.ui.screens
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -271,7 +273,7 @@ fun HumidityDetailScreen(
 
         // ================= 1. ヒーローセクション: 湿度タイルと同一の多層リップル & 露点温度 =================
         Card(
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
             colors = CardDefaults.cardColors(
                 containerColor = getDetailCardColor()
             ),
@@ -910,7 +912,7 @@ private fun DrynessScoreCard(
     }
 
     Card(
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         colors = CardDefaults.cardColors(
             containerColor = getDetailCardColor(colorScheme = colorScheme)
         ),

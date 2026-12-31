@@ -1,5 +1,7 @@
 package io.github.nemynew.expressiveweather.ui.screens
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -129,7 +131,7 @@ fun VisibilityDetailScreen(
 
         // ================= 1. ヒーローセクション: 視程タイルと同一の Cookie12Sided レンズ & 視程距離 =================
         Card(
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
             colors = CardDefaults.cardColors(
                 containerColor = getDetailCardColor()
             ),

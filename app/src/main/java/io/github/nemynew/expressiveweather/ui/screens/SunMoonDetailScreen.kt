@@ -1,5 +1,7 @@
 package io.github.nemynew.expressiveweather.ui.screens
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
@@ -147,7 +149,7 @@ fun SunMoonDetailScreen(
 
         // ================= 1. ヒーローセクション: 太陽の軌跡 (Solar Arc) =================
         Card(
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
             colors = CardDefaults.cardColors(
                 containerColor = getDetailCardColor()
             ),

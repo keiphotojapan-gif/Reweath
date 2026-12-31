@@ -1,5 +1,7 @@
 package io.github.nemynew.expressiveweather.ui.screens
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.spring
@@ -297,7 +299,7 @@ fun MoonDetailScreen(
         val moonriseAccent = accentPalette.sun.accent
         // ================= 1. ヒーロー: 月の満ち欠け =================
         Card(
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
             colors = CardDefaults.cardColors(
                 containerColor = getDetailCardColor()
             ),
@@ -438,7 +440,7 @@ fun MoonDetailScreen(
 
         // ================= 2. 月の出・月の入りアーク =================
         Card(
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
             colors = CardDefaults.cardColors(
                 containerColor = getDetailCardColor()
             ),

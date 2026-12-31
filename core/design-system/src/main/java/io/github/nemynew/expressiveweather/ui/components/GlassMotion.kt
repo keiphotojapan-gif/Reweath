@@ -36,9 +36,10 @@ fun GlassPlaybackIcon(
     tint: Color,
     modifier: Modifier = Modifier
 ) {
+    val accessibilityLabel = contentDescription
     Crossfade(
         targetState = isPlaying,
-        modifier = modifier.semantics { this.contentDescription = contentDescription },
+        modifier = modifier.semantics { this.contentDescription = accessibilityLabel },
         animationSpec = tween(durationMillis = 160),
         label = "GlassPlaybackSymbol"
     ) { playing ->

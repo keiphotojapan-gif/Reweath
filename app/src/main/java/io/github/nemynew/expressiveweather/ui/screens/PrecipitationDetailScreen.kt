@@ -1,5 +1,7 @@
 package io.github.nemynew.expressiveweather.ui.screens
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -92,7 +94,7 @@ fun PrecipitationDetailScreen(
         }
         // ================= 1. ヒーローセクション: 降水量 & 降水確率 =================
         Card(
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
             colors = CardDefaults.cardColors(
                 containerColor = getDetailCardColor()
             ),

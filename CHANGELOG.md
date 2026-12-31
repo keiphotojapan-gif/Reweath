@@ -4,6 +4,8 @@ All notable changes to **Reweath** will be documented in this file. Upstream Exp
 
 ## [Unreleased] — Reweath
 
+- Phase 3.2–3.3: coordinate toolbar width and material transitions, animate radar playback symbols, and extend shared neutral navigation and content styling across forecast detail, settings, city selection and tablet layouts. Preserve weather backgrounds and providers.
+
 - Separate content diffusion from interactive Liquid Glass navigation; soften the lens and remove redundant toolbar borders. Compact the location/search controls and keep their animated widths within the available space. Simplify hourly forecast cells, unify forecast card radii, and tighten the weather header typography. Original sky renderer and forecast providers remain unchanged.
 
 - Restore the pre-Atmosphere Engine background renderer for all weather conditions and the original 26 dp sky blur on the home screen (except precipitation). Keep the Atmosphere Engine module isolated and inactive; foreground UI and weather data are unchanged.

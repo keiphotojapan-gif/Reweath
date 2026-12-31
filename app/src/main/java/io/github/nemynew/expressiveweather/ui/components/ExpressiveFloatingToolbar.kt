@@ -1113,8 +1113,7 @@ fun ExpressiveFloatingToolbar(
                                 imageVector = Icons.Rounded.Settings,
                                 contentDescription = strings.settingsTitle,
                                 tint = fabContentColor,
-                                modifier = Modifier
-.size(24.dp)
+                                modifier = Modifier.size(24.dp)
                             )
                         }
                     }

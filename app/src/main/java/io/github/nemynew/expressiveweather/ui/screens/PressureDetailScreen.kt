@@ -1,5 +1,7 @@
 package io.github.nemynew.expressiveweather.ui.screens
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -103,7 +105,7 @@ fun PressureDetailScreen(
         val gaugeTrackColor = pressureColor.copy(alpha = if (accentPalette.mode.isColorful) 0.26f else 0.32f)
         // ================= 1. ヒーローセクション: 気圧タイルと同一のバロメーターゲージ & 現在気圧 =================
         Card(
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
             colors = CardDefaults.cardColors(
                 containerColor = getDetailCardColor()
             ),
