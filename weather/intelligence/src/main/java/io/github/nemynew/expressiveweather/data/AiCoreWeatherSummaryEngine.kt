@@ -97,7 +97,8 @@ object AiCoreWeatherSummaryEngine {
         }
     }
 
-    internal fun buildCacheKey(
+    /** Stable cache identity shared with the application UI. */
+    fun buildCacheKey(
         weather: WeatherData,
         language: AppLanguage,
         temperatureUnit: TemperatureUnit,

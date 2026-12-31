@@ -568,7 +568,7 @@ object WindFieldRepository {
     /**
      * 画面の可視領域を世界固定の整数倍グリッド境界へ最近接スナップして取得範囲を決定する。
      */
-    internal fun expandViewportBounds(raw: WindFieldBounds): WindFieldBounds {
+    fun expandViewportBounds(raw: WindFieldBounds): WindFieldBounds {
         val (latStep, lonStep) = selectGridStepDegrees(raw)
         val latTotal = latStep * (GRID_ROWS - 1)
         val lonTotal = lonStep * (GRID_COLS - 1)

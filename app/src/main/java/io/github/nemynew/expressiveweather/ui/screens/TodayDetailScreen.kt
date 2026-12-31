@@ -1536,8 +1536,9 @@ private fun generateDaySmartSummary(
     val sumMm = day.precipitationSumMm
     val maxTemp = day.maxTempC
 
-    if (isToday && !weather.jmaOverviewText.isNullOrBlank() && language == AppLanguage.JAPANESE) {
-        return weather.jmaOverviewText.replace("\n\n", " ").replace("\n", " ").trim()
+    val overview = weather.jmaOverviewText
+    if (isToday && !overview.isNullOrBlank() && language == AppLanguage.JAPANESE) {
+        return overview.replace("\n\n", " ").replace("\n", " ").trim()
     }
 
     return when (language) {

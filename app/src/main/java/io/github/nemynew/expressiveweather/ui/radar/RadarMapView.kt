@@ -1509,7 +1509,8 @@ private class RadarTileProvider(
     }
 
     private fun buildUrl(x: Int, y: Int, z: Int): String? {
-        val candidate = if (!frame.tileUrlTemplate.isNullOrBlank()) {
+        val tileUrlTemplate = frame.tileUrlTemplate
+        val candidate = if (!tileUrlTemplate.isNullOrBlank()) {
             val nowSec = System.currentTimeMillis() / 1000L
             val diffMin = ((frame.time - nowSec) / 60.0).coerceAtLeast(0.0)
             val snappedMin = (Math.round(diffMin / 15.0) * 15).toInt().coerceIn(0, 1080)
@@ -1520,7 +1521,7 @@ private class RadarTileProvider(
             val utcCompact = utcCompactFormatLocal.get()!!.format(dateObj)
             val timeParam = if (Math.abs(frame.time - nowSec) < 300) "0" else utcCompact
 
-            frame.tileUrlTemplate
+            tileUrlTemplate
                 .replace("{timestamp}", timeIso)
                 .replace("{time}", timeParam)
                 .replace("{fmin}", fminStr)

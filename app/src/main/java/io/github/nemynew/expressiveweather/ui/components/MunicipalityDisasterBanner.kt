@@ -716,7 +716,8 @@ internal fun NwsIndividualAlertCard(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     // 展開後: instruction (避難・安全確保行動)
-                    if (!alert.instruction.isNullOrBlank()) {
+                    val instruction = alert.instruction
+                    if (!instruction.isNullOrBlank()) {
                         Column {
                             Text(
                                 text = getNwsInstructionLabel(language),
@@ -726,7 +727,7 @@ internal fun NwsIndividualAlertCard(
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = alert.instruction.trim(),
+                                text = instruction.trim(),
                                 fontSize = 13.sp,
                                 lineHeight = 18.sp,
                                 color = colors.contentColor
@@ -920,7 +921,8 @@ internal fun WmoIndividualAlertCard(
                     }
 
                     // 展開後: areaDesc (対象エリア情報)
-                    if (!alert.areaDesc.isNullOrBlank()) {
+                    val areaDesc = alert.areaDesc
+                    if (!areaDesc.isNullOrBlank()) {
                         Column {
                             Text(
                                 text = getWmoAreaLabel(language),
@@ -930,7 +932,7 @@ internal fun WmoIndividualAlertCard(
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = alert.areaDesc.trim(),
+                                text = areaDesc.trim(),
                                 fontSize = 13.sp,
                                 lineHeight = 18.sp,
                                 color = colors.contentColor
@@ -1095,7 +1097,8 @@ fun MeteoAlarmIndividualAlertCard(
                     }
 
                     // 展開後: 防災指示・行動指針
-                    if (!alert.instruction.isNullOrBlank()) {
+                    val instruction = alert.instruction
+                    if (!instruction.isNullOrBlank()) {
                         Column {
                             Text(
                                 text = getMeteoAlarmInstructionLabel(language),
@@ -1105,7 +1108,7 @@ fun MeteoAlarmIndividualAlertCard(
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = alert.instruction.trim(),
+                                text = instruction.trim(),
                                 fontSize = 13.sp,
                                 lineHeight = 18.5.sp,
                                 color = colors.contentColor
@@ -1114,7 +1117,8 @@ fun MeteoAlarmIndividualAlertCard(
                     }
 
                     // 展開後: 対象エリア
-                    if (!alert.areaDesc.isNullOrBlank()) {
+                    val areaDesc = alert.areaDesc
+                    if (!areaDesc.isNullOrBlank()) {
                         Column {
                             Text(
                                 text = getMeteoAlarmAreaLabel(language),
@@ -1124,7 +1128,7 @@ fun MeteoAlarmIndividualAlertCard(
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = alert.areaDesc.trim(),
+                                text = areaDesc.trim(),
                                 fontSize = 13.sp,
                                 lineHeight = 18.sp,
                                 color = colors.contentColor
