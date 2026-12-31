@@ -42,16 +42,26 @@ jobs:
       - name: Verify module boundaries
         run: python3 tools/verify_architecture.py
 
+      - name: Assemble debug APKs (play & github)
+        id: assemble
+        env:
+          MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
+        run: ./gradlew :app:assemblePlayDebug :app:assembleGithubDebug --stacktrace
+
+      - name: Upload debug APKs
+        if: steps.assemble.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: reweath-debug-apks
+          path: app/build/outputs/apk/*/debug/*.apk
+          if-no-files-found: error
+
       - name: Run unit tests (app flavors and libraries)
         run: ./gradlew :app:testPlayDebugUnitTest :app:testGithubDebugUnitTest :wear-sync:testDebugUnitTest :core:model:testDebugUnitTest :core:network:testDebugUnitTest :core:storage:testDebugUnitTest :core:liquid-glass:testDebugUnitTest :core:design-system:testDebugUnitTest :weather:radar:testDebugUnitTest :weather:alerts:testDebugUnitTest :weather:forecast:testDebugUnitTest :weather:spatial:testDebugUnitTest :weather:intelligence:testDebugUnitTest --stacktrace
 
       - name: Run Android Lint (play debug)
+        if: '!cancelled() && steps.assemble.outcome == ''success'''
         run: ./gradlew :app:lintPlayDebug --stacktrace
-
-      - name: Assemble debug APKs (play & github)
-        env:
-          MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
-        run: ./gradlew :app:assemblePlayDebug :app:assembleGithubDebug --stacktrace
 
       - name: Upload test reports
         if: always()
@@ -68,11 +78,3 @@ jobs:
           name: lint-reports
           path: app/build/reports/lint-results-*.html
           if-no-files-found: ignore
-
-      - name: Upload debug APKs
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: reweath-debug-apks
-          path: app/build/outputs/apk/*/debug/*.apk
-          if-no-files-found: error
