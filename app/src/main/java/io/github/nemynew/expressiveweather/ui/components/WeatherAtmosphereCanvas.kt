@@ -22,6 +22,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import io.github.nemynew.expressiveweather.atmosphere.drawAtmosphereClouds
+import io.github.nemynew.expressiveweather.atmosphere.rememberAtmosphereCloudScene
 import io.github.nemynew.expressiveweather.data.WeatherCondition
 import io.github.nemynew.expressiveweather.theme.WeatherAtmosphereTheme
 import io.github.nemynew.expressiveweather.ui.util.DeviceTiltState
@@ -84,7 +86,8 @@ fun WeatherAtmosphereCanvas(
     tiltState: DeviceTiltState? = null,
     windSpeedKmH: Double = 0.0,
     precipitationMm: Double = 0.0,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    windDirectionDegrees: Float = Float.NaN
 ) {
     val activeTilt = tiltState ?: LocalDeviceTiltState.current ?: rememberDeviceTiltState()
     val isDark = atmosphere?.isDark == true
@@ -104,6 +107,7 @@ fun WeatherAtmosphereCanvas(
         SnowAtmosphere(isDark = isDark, tiltState = activeTilt, modifier = modifier)
         return
     }
+    val cloudScene = rememberAtmosphereCloudScene(condition, isDark)
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val context = LocalContext.current
     val secondsState = remember { mutableFloatStateOf(0f) }
@@ -118,11 +122,14 @@ fun WeatherAtmosphereCanvas(
                 var lastFrame = 0L
                 while (true) {
                     withFrameNanos { now ->
-                        if (lastFrame != 0L) {
+                        // Clouds and fog drift slowly: limit sky updates to ~30 fps.
+                        if (lastFrame == 0L) {
+                            lastFrame = now
+                        } else if (now - lastFrame >= 32_000_000L) {
                             secondsState.floatValue += (((now - lastFrame) / 1_000_000_000f) / motionScale)
-                                .coerceAtMost(0.05f)
+                                .coerceAtMost(0.10f)
+                            lastFrame = now
                         }
-                        lastFrame = now
                     }
                 }
             }
@@ -170,6 +177,7 @@ fun WeatherAtmosphereCanvas(
                 drawClearSkyRealistic(
                     sunPulse = sunPulse,
                     sunParticles = sunParticles,
+                    showLegacyClouds = cloudScene == null,
                     progress = animationProgress,
                     accentColor = atmosphere?.accentColor,
                     isDark = isDark,
@@ -188,7 +196,7 @@ fun WeatherAtmosphereCanvas(
                     tiltX = tiltX,
                     tiltY = tiltY
                 )
-                drawRealisticClouds(
+                if (cloudScene == null) drawRealisticClouds(
                     progress = animationProgress,
                     isFewClouds = true,
                     isDark = isDark,
@@ -198,7 +206,7 @@ fun WeatherAtmosphereCanvas(
                 )
             }
             WeatherCondition.CLOUDY -> {
-                drawRealisticClouds(
+                if (cloudScene == null) drawRealisticClouds(
                     progress = animationProgress,
                     isFewClouds = false,
                     isDark = isDark,
@@ -208,9 +216,13 @@ fun WeatherAtmosphereCanvas(
                 )
             }
             WeatherCondition.FOG -> {
-                drawFlowingFog(animationProgress, tiltX = tiltX, tiltY = tiltY)
+                if (cloudScene == null) drawFlowingFog(animationProgress, tiltX = tiltX, tiltY = tiltY)
             }
             else -> {}
+        }
+
+        cloudScene?.let { scene ->
+            drawAtmosphereClouds(scene, elapsedSec, windSpeedKmH, windDirectionDegrees, tiltX, tiltY)
         }
 
         // Frosted Glass Reflection Highlight: subtle specular shimmer across top with tilt shift
@@ -229,6 +241,7 @@ fun WeatherAtmosphereCanvas(
 private fun DrawScope.drawClearSkyRealistic(
     sunPulse: Float,
     sunParticles: List<SunDust>,
+    showLegacyClouds: Boolean,
     progress: Float,
     accentColor: Color?,
     isDark: Boolean,
@@ -296,23 +309,23 @@ private fun DrawScope.drawClearSkyRealistic(
         drawSunDustParticles(sunParticles, progress, Color(0xFFBBDEFB), tiltX = safeTiltX)
 
         // Night bottom-right cloud silhouette (前景パララックス)
-        drawPhotoCloudBottomRight(progress, isDark = true, tiltX = safeTiltX, tiltY = safeTiltY)
+        if (showLegacyClouds) drawPhotoCloudBottomRight(progress, isDark = true, tiltX = safeTiltX, tiltY = safeTiltY)
     } else {
         // --- LIGHT MODE (添付画像の圧倒的にリアルな青空・太陽・光芒・雲) ---
         val sunCenter = Offset(size.width * 0.88f + safeTiltX * 26f, size.height * 0.06f + safeTiltY * 16f)
-        val baseRadius = (size.width * 0.22f).coerceAtLeast(1f)
+        val baseRadius = (size.width * 0.105f).coerceAtLeast(1f)
 
         // 1. Volumetric God Rays (薄明光線: 画面を傾けると光の帯がダイナミックに角度を変える)
         drawVolumetricBeams(
             origin = sunCenter,
             progress = progress,
             beamColor = Color.White,
-            baseAlphaMultiplier = 1.0f,
+            baseAlphaMultiplier = 0.48f,
             tiltX = safeTiltX
         )
 
         // 2. Multi-layered Atmospheric Sun Halo & Corona
-        val haloRadius = (size.width * 1.35f * sunPulse).coerceAtLeast(1f)
+        val haloRadius = (size.width * 0.85f * sunPulse).coerceAtLeast(1f)
         drawCircle(
             brush = Brush.radialGradient(
                 colors = listOf(
@@ -329,7 +342,7 @@ private fun DrawScope.drawClearSkyRealistic(
         )
 
         // Mid vibrant corona
-        val coronaRadius = (baseRadius * 2.2f * sunPulse).coerceAtLeast(1f)
+        val coronaRadius = (baseRadius * 2.6f * sunPulse).coerceAtLeast(1f)
         drawCircle(
             brush = Brush.radialGradient(
                 colors = listOf(
@@ -356,7 +369,7 @@ private fun DrawScope.drawClearSkyRealistic(
         drawSunDustParticles(sunParticles, progress, Color.White, tiltX = safeTiltX)
 
         // 4. Soft Puffy Cumulus Cloud on bottom-right (手前の積雲は大きなパララックス)
-        drawPhotoCloudBottomRight(progress, isDark = false, tiltX = safeTiltX, tiltY = safeTiltY)
+        if (showLegacyClouds) drawPhotoCloudBottomRight(progress, isDark = false, tiltX = safeTiltX, tiltY = safeTiltY)
     }
 }
 
@@ -536,7 +549,7 @@ private fun DrawScope.drawSunBehindClouds(
         }
         drawVolumetricBeams(sunCenter, progress, Color(0xFF90CAF9), 0.22f, tiltX = safeTiltX)
     } else {
-        drawVolumetricBeams(sunCenter, progress, Color.White, 0.75f, tiltX = safeTiltX)
+        drawVolumetricBeams(sunCenter, progress, Color.White, 0.38f, tiltX = safeTiltX)
         val sunGlowRadius = (size.width * 0.35f * sunPulse).coerceAtLeast(1f)
         drawCircle(
             brush = Brush.radialGradient(
@@ -1090,7 +1103,7 @@ private fun DrawScope.drawGlassReflection(
         path = reflectionPath,
         brush = Brush.verticalGradient(
             colors = listOf(
-                Color.White.copy(alpha = (0.18f + kotlin.math.abs(safeTiltX) * 0.08f).coerceAtMost(0.35f)),
+                Color.White.copy(alpha = (0.07f + kotlin.math.abs(safeTiltX) * 0.04f).coerceAtMost(0.13f)),
                 Color.White.copy(alpha = 0.05f),
                 Color.Transparent
             ),

@@ -12,6 +12,7 @@ Phase 1 の Android ソースを基に、1つの APK に複数の Android ライ
 | `:core:storage` | Room、DAO、Entity、DB migration と schema |
 | `:core:liquid-glass` | AndroidLiquidGlass 由来の描画ソース |
 | `:core:design-system` | iOS風テーマ、配色、タイポグラフィ、ガラスカード、触覚フィードバック |
+| `:core:atmosphere` | 気象条件に応じた雲・霧のプロシージャルテクスチャと視覚的な移動・奥行き（Modelにのみ依存） |
 | `:weather:forecast` | 気象庁・Open-Meteo、天気統合、キャッシュ利用、都市検索、降雨予測、設定の既存窓口 |
 | `:weather:radar` | JMA、RainViewer、IEM、台風、タイムライン、タイルキャッシュと先読み、レーダー通信 |
 | `:weather:alerts` | JMA 警報・市町村、NWS、GDACS、MeteoAlarm、WMO |

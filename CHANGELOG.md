@@ -4,6 +4,9 @@ All notable changes to **Reweath** will be documented in this file. Upstream Exp
 
 ## [Unreleased] — Reweath
 
+- Phase 2: add the isolated Atmosphere Engine module, procedural cloud/fog textures, wind-driven drift and tilt parallax; retain existing precipitation renderers.
+- Reduce unnecessary whole-screen blur and cap non-precipitation sky animation updates to approximately 30 fps.
+
 - Rebrand the Android project to Reweath.
 - Replace upstream README files and project links; credit Reweath and upstream separately.
 - Stabilize Android CI with explicit SDK setup and a fixed Ubuntu runner.

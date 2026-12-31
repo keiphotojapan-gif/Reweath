@@ -57,7 +57,7 @@ jobs:
           if-no-files-found: error
 
       - name: Run unit tests (app flavors and libraries)
-        run: ./gradlew :app:testPlayDebugUnitTest :app:testGithubDebugUnitTest :wear-sync:testDebugUnitTest :core:model:testDebugUnitTest :core:network:testDebugUnitTest :core:storage:testDebugUnitTest :core:liquid-glass:testDebugUnitTest :core:design-system:testDebugUnitTest :weather:radar:testDebugUnitTest :weather:alerts:testDebugUnitTest :weather:forecast:testDebugUnitTest :weather:spatial:testDebugUnitTest :weather:intelligence:testDebugUnitTest --continue --stacktrace
+        run: ./gradlew :app:testPlayDebugUnitTest :app:testGithubDebugUnitTest :wear-sync:testDebugUnitTest :core:model:testDebugUnitTest :core:network:testDebugUnitTest :core:storage:testDebugUnitTest :core:liquid-glass:testDebugUnitTest :core:design-system:testDebugUnitTest :core:atmosphere:testDebugUnitTest :weather:radar:testDebugUnitTest :weather:alerts:testDebugUnitTest :weather:forecast:testDebugUnitTest :weather:spatial:testDebugUnitTest :weather:intelligence:testDebugUnitTest --continue --stacktrace
 
       - name: Run Android Lint (play debug)
         if: '!cancelled() && steps.assemble.outcome == ''success'''

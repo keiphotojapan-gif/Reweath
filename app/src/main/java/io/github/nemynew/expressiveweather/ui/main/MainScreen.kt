@@ -68,7 +68,6 @@ import io.github.nemynew.expressiveweather.ui.radar.RadarTileHttpClient
 import io.github.nemynew.expressiveweather.theme.ThemeMode
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
@@ -382,17 +381,14 @@ fun MainScreen(
                         )
                     }
 
-                    val hasCrispAtmosphere = condition.isPrecipitating
-
                     WeatherAtmosphereCanvas(
                         condition = condition,
                         atmosphere = atmosphere,
                         tiltState = tiltState,
                         windSpeedKmH = uiState.weatherData?.windSpeedKmH ?: 0.0,
                         precipitationMm = uiState.weatherData?.precipitationMm ?: 0.0,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .then(if (hasCrispAtmosphere) Modifier else Modifier.blur(26.dp))
+                        windDirectionDegrees = uiState.weatherData?.windDegree ?: Float.NaN,
+                        modifier = Modifier.fillMaxSize()
                     )
 
                     // Frosted glass diffusion & Day/Night dimming layer

@@ -14,17 +14,18 @@ iOS風の洗練されたUIとLiquid Glass、地域別気象予報・高精細レ
 - オンデバイスAIによる天気要約・服装提案とローカルフォールバック
 - ウィジェット、バックグラウンド更新、Wear OS同期契約
 - Jetpack Compose、iOS風デザイントークン、AndroidLiquidGlassによる屈折描画（非対応環境はHaze）
+- Atmosphere Engine：多層の雲・霧テクスチャ、風向・風速による移動、端末の傾きによる奥行き（気象のイメージ描画であり実際の衛星画像ではない）
 
 上記はソースに保持・統合した機能であり、動作はビルド・回帰テストで検証する。
 
 ## モジュラーモノリス
 
-配布flavorごとに単一APK。12のGradleモジュールに分離。
+配布flavorごとに単一APK。13のGradleモジュールに分離。
 
 | 層 | モジュール |
 | --- | --- |
 | Application | app |
-| Core | model / network / storage / design-system / liquid-glass |
+| Core | model / network / storage / design-system / liquid-glass / atmosphere |
 | Weather | forecast / radar / alerts / spatial / intelligence |
 | 端末連携 | wear-sync |
 

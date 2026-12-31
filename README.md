@@ -19,12 +19,12 @@ These features are inherited or integrated in source; runtime behavior is subjec
 
 ## Architecture
 
-One APK per distribution flavor, with 12 Gradle modules.
+One APK per distribution flavor, with 13 Gradle modules.
 
 | Layer | Modules |
 | --- | --- |
 | Application | app |
-| Core | model, network, storage, design-system, liquid-glass |
+| Core | model, network, storage, design-system, liquid-glass, atmosphere |
 | Weather | forecast, radar, alerts, spatial, intelligence |
 | Device integration | wear-sync |
 

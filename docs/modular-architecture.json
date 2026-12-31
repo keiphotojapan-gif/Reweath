@@ -74,11 +74,18 @@
       ":weather:forecast",
       ":weather:spatial",
       ":weather:intelligence",
-      ":wear-sync"
+      ":wear-sync",
+      ":core:atmosphere"
     ]
   },
   ":wear-sync": {
     "path": "wear-sync",
     "dependencies": []
+  },
+  ":core:atmosphere": {
+    "path": "core/atmosphere",
+    "dependencies": [
+      ":core:model"
+    ]
   }
 }

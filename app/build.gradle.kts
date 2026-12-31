@@ -165,6 +165,7 @@ dependencies {
   implementation(project(":core:storage"))
   implementation(project(":core:liquid-glass"))
   implementation(project(":core:design-system"))
+  implementation(project(":core:atmosphere"))
   implementation(project(":weather:radar"))
   implementation(project(":weather:alerts"))
   implementation(project(":weather:forecast"))
