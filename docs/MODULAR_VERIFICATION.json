@@ -1,0 +1,62 @@
+{
+  "android_modules": 12,
+  "project_dependency_edges": 26,
+  "original_unit_test_annotations": 320,
+  "current_unit_test_annotations": 320,
+  "original_main_url_occurrences": 134,
+  "current_main_url_occurrences": 134,
+  "main_url_multiset_equal": true,
+  "xml_parsed": 105,
+  "kotlin_syntax": "296 files, 0 parser errors; not a compile",
+  "gradle": "blocked: UnknownHostException services.gradle.org; SDK not available",
+  "source_counts": {
+    ":core:model": {
+      "main_kotlin": 18,
+      "unit_test_kotlin": 4
+    },
+    ":core:network": {
+      "main_kotlin": 2,
+      "unit_test_kotlin": 0
+    },
+    ":core:storage": {
+      "main_kotlin": 5,
+      "unit_test_kotlin": 0
+    },
+    ":core:liquid-glass": {
+      "main_kotlin": 30,
+      "unit_test_kotlin": 0
+    },
+    ":core:design-system": {
+      "main_kotlin": 11,
+      "unit_test_kotlin": 3
+    },
+    ":weather:radar": {
+      "main_kotlin": 13,
+      "unit_test_kotlin": 7
+    },
+    ":weather:alerts": {
+      "main_kotlin": 7,
+      "unit_test_kotlin": 4
+    },
+    ":weather:forecast": {
+      "main_kotlin": 7,
+      "unit_test_kotlin": 7
+    },
+    ":weather:spatial": {
+      "main_kotlin": 4,
+      "unit_test_kotlin": 3
+    },
+    ":weather:intelligence": {
+      "main_kotlin": 1,
+      "unit_test_kotlin": 1
+    },
+    ":app": {
+      "main_kotlin": 123,
+      "unit_test_kotlin": 20
+    },
+    ":wear-sync": {
+      "main_kotlin": 5,
+      "unit_test_kotlin": 1
+    }
+  }
+}

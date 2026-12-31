@@ -1,0 +1,136 @@
+app/src/main/java/io/github/nemynew/expressiveweather/data/BugReportDiagnostics.kt:416: const val GITHUB_ISSUE_BASE_URL = "https://github.com/nemy-new/Expressive-Weather/issues/new"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/main/MainScreen.kt:285: RadarTileHttpClient.prewarm("https://www.jma.go.jp/bosai/jmatile/")
+app/src/main/java/io/github/nemynew/expressiveweather/ui/main/MainScreen.kt:287: RadarTileHttpClient.prewarm("https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/ridge::USCOMP-N0Q-0/4/3/6.png")
+app/src/main/java/io/github/nemynew/expressiveweather/ui/main/MainScreen.kt:289: RadarTileHttpClient.prewarm("https://tilecache.rainviewer.com")
+app/src/main/java/io/github/nemynew/expressiveweather/ui/radar/RadarCardSection.kt:375: val host = radarData?.host ?: "https://tilecache.rainviewer.com"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/radar/RadarDetailScreen.kt:2486: val host = radarData?.host ?: "https://tilecache.rainviewer.com"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/radar/RadarMapView.kt:200: host: String = "https://tilecache.rainviewer.com",
+app/src/main/java/io/github/nemynew/expressiveweather/ui/radar/RadarMapView.kt:1531: } else if (frame.path.startsWith("https://", ignoreCase = true)) {
+app/src/main/java/io/github/nemynew/expressiveweather/ui/radar/UsRadarComponents.kt:1105: tileUrlTemplate = "https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/mrms::{time}/{z}/{x}/{y}.png",
+app/src/main/java/io/github/nemynew/expressiveweather/ui/radar/UsRadarComponents.kt:1122: tileUrlTemplate = "https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/hrrr::{time}/{z}/{x}/{y}.png",
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:946: url = "https://www.jma.go.jp/"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:975: url = "https://open-meteo.com/"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:1026: url = "https://soramame.env.go.jp/"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:1055: url = "https://www.rainviewer.com/api.html"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:1084: url = "https://www.openstreetmap.org/copyright"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:1113: url = "https://www.weather.gov/"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:1142: url = "https://www.gdacs.org/"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:1171: url = "https://severeweather.wmo.int/"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:1200: url = "https://meteoalarm.org/"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:1229: url = "https://mesonet.agron.iastate.edu/"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:1280: url = "https://maps.gsi.go.jp/development/ichiran.html"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:1309: url = "https://www.google.com/help/terms_maps/"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:1633: val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/nemy-new/Expressive-Weather"))
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:1653: val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.apache.org/licenses/LICENSE-2.0"))
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:1675: val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://buymeacoffee.com/nemynew"))
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsDialogs.kt:1946: val privacyPolicyUrl = "https://github.com/nemy-new/Expressive-Weather/blob/main/PRIVACY_POLICY.md"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/screens/SettingsScreen.kt:5227: Uri.parse("https://buymeacoffee.com/nemynew")
+app/src/main/java/io/github/nemynew/expressiveweather/ui/widget/WidgetRadarMapRenderer.kt:617: "https://cyberjapandata.gsi.go.jp/xyz/pale/$zoom/$tx/$ty.png",
+app/src/main/java/io/github/nemynew/expressiveweather/ui/widget/WidgetRadarMapRenderer.kt:618: "https://www.jma.go.jp/tile/gsi/pale/$zoom/$tx/$ty.png"
+app/src/main/java/io/github/nemynew/expressiveweather/ui/widget/WidgetRadarMapRenderer.kt:647: val url = "https://cyberjapandata.gsi.go.jp/xyz/blank/$zoom/$tx/$ty.png"
+core/liquid-glass/src/main/java/com/kyant/backdrop/internal/Shaders.kt:8: http://www.apache.org/licenses/LICENSE-2.0
+core/model/src/main/java/io/github/nemynew/expressiveweather/data/RainViewerModels.kt:13: val host: String = "https://tilecache.rainviewer.com",
+core/model/src/main/java/io/github/nemynew/expressiveweather/data/UsRadarModels.kt:845: * @param tileUrlTemplate WebメルカトルXYZタイルURLテンプレート (例: https://.../{z}/{x}/{y}.png)
+core/network/src/main/java/io/github/nemynew/expressiveweather/data/AppHttpClient.kt:29: "ExpressiveWeather/1.0 (Android; +https://github.com/nemy-new/Expressive-Weather)"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/GdacsAlertRepository.kt:17: * エンドポイント: https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?alertlevel=red;orange&pagesize=100
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/GdacsAlertRepository.kt:22: private const val SEARCH_URL = "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?alertlevel=red;orange&pagesize=100"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/GdacsAlertRepository.kt:138: "User-Agent" to "ExpressiveWeather/1.0 (Android; +https://github.com/nemy-new/Expressive-Weather)",
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/JmaAlertRepository.kt:20: private const val BASE_URL = "https://www.jma.go.jp/bosai/warning/data/warning"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/JmaAlertRepository.kt:21: private const val USER_AGENT = "ExpressiveWeather/1.0 (Android; +https://github.com/nemy-new/Expressive-Weather)"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/MeteoAlarmRepository.kt:19: * エンドポイント: https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-{country}
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/MeteoAlarmRepository.kt:33: private const val BASE_FEED_URL = "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/MeteoAlarmRepository.kt:34: private const val USER_AGENT = "ExpressiveWeather/1.0 (Android; +https://github.com/nemy-new/Expressive-Weather)"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/MeteoAlarmRepository.kt:395: detailsUrl = "https://meteoalarm.org",
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/MeteoAlarmRepository.kt:707: detailsUrl = "https://meteoalarm.org"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/MeteoAlarmRepository.kt:721: detailsUrl = "https://meteoalarm.org"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/MeteoAlarmRepository.kt:735: detailsUrl = "https://meteoalarm.org"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/NwsAlertRepository.kt:15: * エンドポイント: https://api.weather.gov/alerts/active?point={lat},{lon}
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/NwsAlertRepository.kt:20: private const val BASE_URL = "https://api.weather.gov/alerts/active"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/NwsAlertRepository.kt:21: private const val USER_AGENT = "ExpressiveWeather/1.0 (Android; +https://github.com/nemy-new/Expressive-Weather)"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/WmoAlertRepository.kt:16: * エンドポイント: https://severeweather.wmo.int/json/wmo_all.json
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/WmoAlertRepository.kt:28: private const val WMO_ALL_URL = "https://severeweather.wmo.int/json/wmo_all.json"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/WmoAlertRepository.kt:29: private const val USER_AGENT = "ExpressiveWeather/1.0 (Android; +https://github.com/nemy-new/Expressive-Weather)"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/WmoAlertRepository.kt:105: item.url.startsWith("http://", ignoreCase = true) || item.url.startsWith("https://", ignoreCase = true) -> item.url
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/WmoAlertRepository.kt:106: else -> "https://severeweather.wmo.int/v2/${item.url.trimStart('/')}"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/WmoAlertRepository.kt:374: detailsUrl = "https://severeweather.wmo.int"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/WmoAlertRepository.kt:388: detailsUrl = "https://severeweather.wmo.int"
+weather/alerts/src/main/java/io/github/nemynew/expressiveweather/data/WmoAlertRepository.kt:402: detailsUrl = "https://severeweather.wmo.int"
+weather/forecast/src/main/java/io/github/nemynew/expressiveweather/data/CitySearchEngine.kt:795: val urlStr = "https://geocoding-api.open-meteo.com/v1/search?name=$encoded&count=10&language=$apiLang&format=json"
+weather/forecast/src/main/java/io/github/nemynew/expressiveweather/data/DataRepository.kt:1506: val urlStr = "https://api.open-meteo.com/v1/forecast?" +
+weather/forecast/src/main/java/io/github/nemynew/expressiveweather/data/DataRepository.kt:1519: val urlStr = "https://air-quality-api.open-meteo.com/v1/air-quality?" +
+weather/forecast/src/main/java/io/github/nemynew/expressiveweather/data/JmaWeatherRepository.kt:16: private const val BASE_URL = "https://www.jma.go.jp/bosai"
+weather/forecast/src/main/java/io/github/nemynew/expressiveweather/data/PhotonGeocodingService.kt:17: private const val BASE_URL = "https://photon.komoot.io/api/"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:273: "https://www.jma.go.jp/bosai/jmatile/data/nowc/targetTimes_N1.json",
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:274: "https://www.jma.go.jp/bosai/jmatile/data/nowc/targetTimes_N2.json"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:286: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/nowc/targetTimes_N3.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:298: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/nowc/targetTimes_N3.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:313: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/rasrf/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:324: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/rasrf/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:335: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/rasrf/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:350: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/risk/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:361: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/risk/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:374: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/risk/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:385: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/risk/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:400: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/himawari/data/satimg/targetTimes_jp.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:415: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/himawari/data/satimg/targetTimes_jp.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:430: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/himawari/data/satimg/targetTimes_jp.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:445: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/himawari/data/satimg/targetTimes_jp.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:464: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/snow/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:476: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/snow/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:488: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/snow/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:504: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/wdist/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:515: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/wdist/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:526: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/wdist/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:537: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/wdist/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:552: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/umimesh/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:564: targetTimesUrls = listOf("https://www.jma.go.jp/bosai/jmatile/data/umimesh/targetTimes.json"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:583: staticUrl = "https://www.jma.go.jp/tile/gsi/pale/{z}/{x}/{y}.png",
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:595: staticUrl = "https://www.jma.go.jp/tile/jma/base/{z}/{x}/{y}.png",
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:607: staticUrl = "https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin/{z}/{x}/{y}.png",
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaLayer.kt:625: return "https://www.jma.go.jp/bosai/$lv1/data/$lv2/$basetime/$actualMember/$validtime/$actualPathPattern/{z}/{x}/{y}.$ext"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaNowcastRepository.kt:138: val tileUrl = "https://www.jma.go.jp/bosai/jmatile/data/rasrf/$latestBasetimeStr/$member/$validTimeStr/surf/rasrf/{z}/{x}/{y}.png"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaNowcastRepository.kt:153: host = "https://www.jma.go.jp",
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaNowcastRepository.kt:203: host = "https://www.jma.go.jp",
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaNowcastRepository.kt:233: val n1Url = "https://www.jma.go.jp/bosai/jmatile/data/nowc/targetTimes_N1.json"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaNowcastRepository.kt:234: val n2Url = "https://www.jma.go.jp/bosai/jmatile/data/nowc/targetTimes_N2.json"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaNowcastRepository.kt:235: val rasrfUrl = "https://www.jma.go.jp/bosai/jmatile/data/rasrf/targetTimes.json"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaNowcastRepository.kt:336: val tileUrl = "https://www.jma.go.jp/bosai/jmatile/data/rasrf/${item.basetime}/$member/${item.validtime}/surf/rasrf/{z}/{x}/{y}.png"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaNowcastRepository.kt:370: host = "https://www.jma.go.jp",
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaNowcastRepository.kt:409: host = "https://www.jma.go.jp",
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaNowcastRepository.kt:436: host = "https://www.jma.go.jp",
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaNowcastRepository.kt:569: host = "https://www.jma.go.jp",
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaPointTileSampler.kt:424: headers = mapOf("Referer" to "https://www.jma.go.jp/"),
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaTyphoonRepository.kt:31: private const val BASE_URL = "https://www.jma.go.jp/bosai/typhoon/data"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/JmaTyphoonRepository.kt:32: private const val USER_AGENT = "ExpressiveWeather/1.0 (Android; +https://github.com/nemy-new/Expressive-Weather)"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/RadarDataProvider.kt:239: "https://tilecache.rainviewer.com"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/RainViewerRepository.kt:23: private const val API_URL = "https://api.rainviewer.com/public/weather-maps.json"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/RainViewerRepository.kt:61: "https://tilecache.rainviewer.com"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/UsRadarRepository.kt:41: "https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/ridge::USCOMP-N0Q-{time}/{z}/{x}/{y}.png"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/UsRadarRepository.kt:45: "https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/ridge::USCOMP-NET-{time}/{z}/{x}/{y}.png"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/UsRadarRepository.kt:49: "https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/ridge::USCOMP-N1P-{time}/{z}/{x}/{y}.png"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/UsRadarRepository.kt:53: "https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/hrrr::REFD-{fmin}-0/{z}/{x}/{y}.png"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/UsRadarRepository.kt:57: "https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/hrrr::REFD-{fmin}-0/{z}/{x}/{y}.png"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/UsRadarRepository.kt:61: "https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/hrrr::REFP-{fmin}-0/{z}/{x}/{y}.png"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/UsRadarRepository.kt:65: "https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/hrrr::QPF-{fmin}-0/{z}/{x}/{y}.png"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/UsRadarRepository.kt:69: "https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/hrrr::GUST-{fmin}-0/{z}/{x}/{y}.png"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/UsRadarRepository.kt:73: "https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/hrrr::UH-{fmin}-0/{z}/{x}/{y}.png"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/UsRadarRepository.kt:77: "https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/hrrr::TCDC-{fmin}-0/{z}/{x}/{y}.png"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/UsRadarRepository.kt:81: "https://tilecache.rainviewer.com/v2/radar/{epoch}/256/{z}/{x}/{y}/2/1_1.png"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/data/UsRadarRepository.kt:505: host = "https://mesonet.agron.iastate.edu",
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/ui/radar/RadarTileHttpClient.kt:32: "ExpressiveWeather/1.0 (Android; +https://github.com/nemy-new/Expressive-Weather)"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/ui/radar/RadarTileHttpClient.kt:115: val host = URI(url).host?.lowercase() ?: return "https://www.jma.go.jp/bosai/nowc/"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/ui/radar/RadarTileHttpClient.kt:117: RadarUrlValidator.hostMatchesDomain(host, "jma.go.jp") -> "https://www.jma.go.jp/bosai/nowc/"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/ui/radar/RadarTileHttpClient.kt:118: RadarUrlValidator.hostMatchesDomain(host, "rainviewer.com") -> "https://www.rainviewer.com/"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/ui/radar/RadarTileHttpClient.kt:119: RadarUrlValidator.hostMatchesDomain(host, "iastate.edu") -> "https://mesonet.agron.iastate.edu/"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/ui/radar/RadarTileHttpClient.kt:120: else -> "https://$host/"
+weather/radar/src/main/java/io/github/nemynew/expressiveweather/ui/radar/RadarTileHttpClient.kt:123: "https://www.jma.go.jp/bosai/nowc/"
+weather/spatial/src/main/java/io/github/nemynew/expressiveweather/data/AqiFieldRepository.kt:80: baseUrl = "https://openmeteo.s3.amazonaws.com/data_spatial/cams_europe",
+weather/spatial/src/main/java/io/github/nemynew/expressiveweather/data/AqiFieldRepository.kt:95: baseUrl = "https://openmeteo.s3.amazonaws.com/data_spatial/cams_global",
+weather/spatial/src/main/java/io/github/nemynew/expressiveweather/data/AqiFieldRepository.kt:385: private const val HRRR_BASE_URL = "https://openmeteo.s3.amazonaws.com/data_spatial/ncep_hrrr_conus"
+weather/spatial/src/main/java/io/github/nemynew/expressiveweather/data/AqiFieldRepository.kt:1239: val urlStr = "https://air-quality-api.open-meteo.com/v1/air-quality" +
+weather/spatial/src/main/java/io/github/nemynew/expressiveweather/data/SoramameStationRepository.kt:193: val urlStr = "https://soramame.env.go.jp/soramame/api/data_search" +
+weather/spatial/src/main/java/io/github/nemynew/expressiveweather/data/WindFieldRepository.kt:135: baseUrl = "https://openmeteo.s3.amazonaws.com/data_spatial/jma_msm",
+weather/spatial/src/main/java/io/github/nemynew/expressiveweather/data/WindFieldRepository.kt:149: baseUrl = "https://openmeteo.s3.amazonaws.com/data_spatial/dwd_icon_eu",
+weather/spatial/src/main/java/io/github/nemynew/expressiveweather/data/WindFieldRepository.kt:163: baseUrl = "https://openmeteo.s3.amazonaws.com/data_spatial/ncep_gfs013",
+weather/spatial/src/main/java/io/github/nemynew/expressiveweather/data/WindFieldRepository.kt:177: baseUrl = "https://openmeteo.s3.amazonaws.com/data_spatial/ecmwf_ifs025",
+weather/spatial/src/main/java/io/github/nemynew/expressiveweather/data/WindFieldRepository.kt:698: val urlStr = "https://api.open-meteo.com/v1/forecast" +

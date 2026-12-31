@@ -1,0 +1,84 @@
+{
+  ":core:model": {
+    "path": "core/model",
+    "dependencies": []
+  },
+  ":core:network": {
+    "path": "core/network",
+    "dependencies": []
+  },
+  ":core:storage": {
+    "path": "core/storage",
+    "dependencies": [
+      ":core:model"
+    ]
+  },
+  ":core:liquid-glass": {
+    "path": "core/liquid-glass",
+    "dependencies": []
+  },
+  ":core:design-system": {
+    "path": "core/design-system",
+    "dependencies": [
+      ":core:model",
+      ":core:liquid-glass"
+    ]
+  },
+  ":weather:radar": {
+    "path": "weather/radar",
+    "dependencies": [
+      ":core:model",
+      ":core:network"
+    ]
+  },
+  ":weather:alerts": {
+    "path": "weather/alerts",
+    "dependencies": [
+      ":core:model",
+      ":core:network",
+      ":weather:radar"
+    ]
+  },
+  ":weather:forecast": {
+    "path": "weather/forecast",
+    "dependencies": [
+      ":core:model",
+      ":core:network",
+      ":core:storage",
+      ":weather:radar",
+      ":weather:alerts"
+    ]
+  },
+  ":weather:spatial": {
+    "path": "weather/spatial",
+    "dependencies": [
+      ":core:model"
+    ]
+  },
+  ":weather:intelligence": {
+    "path": "weather/intelligence",
+    "dependencies": [
+      ":core:model"
+    ]
+  },
+  ":app": {
+    "path": "app",
+    "dependencies": [
+      ":core:model",
+      ":core:network",
+      ":core:storage",
+      ":core:liquid-glass",
+      ":core:design-system",
+      ":weather:radar",
+      ":weather:alerts",
+      ":weather:forecast",
+      ":weather:spatial",
+      ":weather:intelligence",
+      ":wear-sync"
+    ]
+  },
+  ":wear-sync": {
+    "path": "wear-sync",
+    "dependencies": []
+  }
+}
