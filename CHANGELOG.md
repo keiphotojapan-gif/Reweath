@@ -4,6 +4,8 @@ All notable changes to **Reweath** will be documented in this file. Upstream Exp
 
 ## [Unreleased] — Reweath
 
+- Restore the pre-Atmosphere Engine background renderer for all weather conditions and the original 26 dp sky blur on the home screen (except precipitation). Keep the Atmosphere Engine module isolated and inactive; foreground UI and weather data are unchanged.
+
 - Phase 2: add the isolated Atmosphere Engine module, procedural cloud/fog textures, wind-driven drift and tilt parallax; retain existing precipitation renderers.
 - Reduce unnecessary whole-screen blur and cap non-precipitation sky animation updates to approximately 30 fps.
 
