@@ -1,0 +1,19 @@
+Reweath
+Copyright 2026 keiphotojapan-gif (Reweath original contributions and modifications).
+Maintainer: https://github.com/keiphotojapan-gif/Reweath
+
+Reweath incorporates and modifies third-party software. The above notice does not claim ownership of pre-existing third-party code, assets or weather data.
+
+Expressive Weather
+Copyright 2026 Expressive Weather Contributors
+Apache License 2.0
+Upstream: https://github.com/nemy-new/Expressive-Weather
+Modified for Reweath: design integration, Liquid Glass adaptation, modular monolith restructuring, project branding, CI and documentation.
+
+AndroidLiquidGlass / Backdrop (Kyant0): Apache-2.0; adapted for Android Compose.
+See third_party/AndroidLiquidGlass-LICENSE.txt.
+iOS Design System: Copyright (c) 2026 Sampaio Tech, MIT; design tokens adapted for Compose.
+See third_party/iOS-design-system-LICENSE.txt.
+
+Other software, assets and data: see THIRD_PARTY_NOTICES.md.
+No affiliation with or endorsement by the upstream projects or weather providers.

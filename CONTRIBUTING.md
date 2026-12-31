@@ -1,13 +1,13 @@
-# Contributing to Expressive Weather
+# Contributing to Reweath
 
-Thank you for your interest in contributing to **Expressive Weather**!
+Thank you for your interest in contributing to **Reweath**!
 
 ## Getting Started
 
 1. Fork this repository and clone your fork:
    ```bash
-   git clone https://github.com/<your-username>/Expressive-Weather.git
-   cd Expressive-Weather
+   git clone https://github.com/<your-username>/Reweath.git
+   cd Reweath
    ```
 2. Copy `local.properties.example` to `local.properties` and configure `sdk.dir` (and `MAPS_API_KEY` if you are testing Google Maps radar screens).
    - You can compile and run all unit tests without a Maps API key.

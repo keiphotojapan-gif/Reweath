@@ -1,105 +1,57 @@
-> **Weather Phase 1.1 — modular monolith development source.** See [architecture and verification](docs/MODULAR_ARCHITECTURE.ja.md). Gradle build is unverified. Upstream reference documentation follows.
+# Reweath
 
-<div align="center">
-  <br />
-  <img src="docs/images/logo.png" alt="Expressive Weather Logo" width="110" />
-  <h1>Expressive Weather</h1>
-  <p><strong>An open-source Android weather, radar, and multi-region severe weather alert app designed with Material 3 Expressive.</strong></p>
+Native Android weather, radar and severe-weather information in an iOS-inspired Liquid Glass interface.
 
-  <p>
-    <a href="README.ja.md">🇯🇵 日本語 README</a> ·
-    <a href="#installation">Installation</a> ·
-    <a href="docs/FEATURES.md">Features</a> ·
-    <a href="docs/BUILD.md">Build &amp; Setup</a> ·
-    <a href="docs/DATA_SOURCES.md">Data Sources</a>
-  </p>
-  <p>
-    <a href="PRIVACY_POLICY.md">Privacy Policy</a> ·
-    <a href="THIRD_PARTY_NOTICES.md">Third-Party Notices</a> ·
-    <a href="CONTRIBUTING.md">Contributing</a> ·
-    <a href="CHANGELOG.md">Changelog</a> ·
-    <a href="SECURITY.md">Security</a>
-  </p>
+[日本語](README.ja.md) · [Android CI](https://github.com/keiphotojapan-gif/Reweath/actions) · [Issues](https://github.com/keiphotojapan-gif/Reweath/issues)
 
-  <p>
-    <a href="https://m3.material.io/">
-      <img alt="Material 3 Expressive" src="https://custom-icon-badges.demolab.com/badge/m3%20expressive-lightblue?style=for-the-badge&logoColor=333&logo=material-you" />
-    </a>
-    <img src="https://img.shields.io/badge/Android-16%20(API%2036)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 16 Ready" />
-    <img src="https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin 2.4" />
-    <a href="LICENSE">
-      <img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=for-the-badge" alt="License Apache-2.0" />
-    </a>
-  </p>
-</div>
+**Maintainer:** [keiphotojapan-gif](https://github.com/keiphotojapan-gif)  
+**Status:** Development / modular monolith foundation. Production release, device testing and live API validation are pending.
 
-<br />
+## Features
 
-<div align="center">
-  <img src="docs/images/01-main-london.png" width="18%" alt="Main Screen Light" />
-  <img src="docs/images/02-main-rain-tokyo.png" width="18%" alt="Rain Glass Nowcast Dark" />
-  <img src="docs/images/03-main-rome.png" width="18%" alt="Sunset Rome" />
-  <img src="docs/images/04-radar-us-nexrad.png" width="18%" alt="US NEXRAD HRRR Radar" />
-  <img src="docs/images/05-radar-japan-jma.png" width="18%" alt="Japan JMA Radar & Nowcast" />
-</div>
+- Current conditions, hourly and 7-day forecasts, saved cities and location search.
+- Regional radar, precipitation nowcasting, wind, satellite imagery, typhoons, air quality and severe-weather alerts.
+- On-device weather summaries and clothing suggestions, with a local fallback.
+- Widgets, Android background updates and Wear OS synchronization contract.
+- Jetpack Compose, iOS-inspired design tokens and AndroidLiquidGlass rendering on supported devices; Haze fallback.
 
-<br />
+These features are inherited or integrated in source; runtime behavior is subject to build and regression validation.
 
----
+## Architecture
 
-## Installation
+One APK per distribution flavor, with 12 Gradle modules.
 
-Requires **Android 7.0 (API 24)** or later.
+| Layer | Modules |
+| --- | --- |
+| Application | app |
+| Core | model, network, storage, design-system, liquid-glass |
+| Weather | forecast, radar, alerts, spatial, intelligence |
+| Device integration | wear-sync |
 
-<p>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.nemynew.expressiveweather%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fnemy-new%2FExpressive-Weather%22%2C%22author%22%3A%22nemy-new%22%2C%22name%22%3A%22Expressive%20Weather%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%7D%22%7D">
-    <img src="docs/images/badge_obtainium.png" alt="Get it on Obtainium" height="48" />
-  </a>
-</p>
+See [modular architecture](docs/MODULAR_ARCHITECTURE.ja.md). Kotlin, Jetpack Compose, Room, OkHttp, WorkManager; Android API 24+, compile/target API 36.
 
-- **Obtainium (Recommended for automatic updates)**: Tap the **Get it on Obtainium** badge above to add Expressive Weather directly to [Obtainium](https://github.com/ImranR98/Obtainium) (pre-releases enabled).
-- **Direct APK Download**: Download the latest `app-github-release.apk` from [**GitHub Releases**](https://github.com/nemy-new/Expressive-Weather/releases).
+## Weather data
 
-> **Google Play Store**: Distribution on Google Play Store is also being considered for the future.
+Japan: JMA and Open-Meteo. US: NWS and IEM. Europe: MeteoAlarm. Global: Open-Meteo, RainViewer, WMO and GDACS. The code also uses GSI, Photon, Soramame, Open-Meteo spatial datasets and Google Maps. See [data sources](docs/DATA_SOURCES.md) and [third-party notices](THIRD_PARTY_NOTICES.md). API availability, usage limits and commercial terms require separate verification.
 
----
+## Build
 
-## Shortcuts
-
-Jump directly to the section you need:
-
-| Section | Description |
-| :--- | :--- |
-| [**Features**](docs/FEATURES.md) | Material 3 Expressive UI, on-device AI summary & outfit tips, Wind/AQI/regional radars, DayDream, Rear Display, alerts, 6 widgets & 10 languages |
-| [**Build & Setup**](docs/BUILD.md) | Prerequisites, `MAPS_API_KEY` setup, debug/release Gradle commands, signing, and unit tests |
-| [**Data Sources & Attributions**](docs/DATA_SOURCES.md) | Regional routing (Japan / US / Europe / Global) and complete meteorological data provider credits |
-| [**Privacy Policy**](PRIVACY_POLICY.md) | No backend server, no ads/tracking, and optional location usage details (EN / JA) |
-| [**Third-Party Notices**](THIRD_PARTY_NOTICES.md) | Open-source libraries, bundled fonts, icons, and dataset license texts |
-| [**Contributing**](CONTRIBUTING.md) · [**Security**](SECURITY.md) | Pull request guidelines, coding conventions, and vulnerability reporting |
-
----
-
-## Overview
-
-**Expressive Weather** combines Material 3 Expressive UI (real-time Haze frosted glass, customizable tile/button opacity, 3-mode Material You accent colors, and tilt-responsive rain/snow atmosphere effects), **on-device AI Weather Summary & Outfit Suggestions** (Android AICore / Gemini Nano), high-resolution regional weather radars (**Wind Radar**, **High-Precision AQI Radar**, Japan JMA, US NEXRAD/MRMS/HRRR, Global RainViewer), **6 home-screen widgets** (plus Samsung Cover Screen support), **Android DayDream screensaver**, **foldable & rear display mode**, official multi-region severe weather warnings (JMA Kikikuru, NOAA/NWS, European MeteoAlarm, WMO, GDACS), and **10 full languages** into a single privacy-respecting Android application.
-
-> **Disclaimer**: Expressive Weather is an **unofficial third-party open-source application** and is not affiliated with or endorsed by JMA, GSI, NOAA/NWS, MeteoAlarm, WMO, GDACS, or any government entity. In emergencies, always follow official announcements from local authorities.
-
----
-
-## Quick Start
+JDK 17 and Android SDK 36 are required. Set your SDK path locally if necessary. For map functionality set `MAPS_API_KEY` in `local.properties` or the environment, restricted to `jp.keiphoto.weather` and the signing certificate SHA-1. Do not commit keys.
 
 ```bash
-git clone https://github.com/nemy-new/Expressive-Weather.git
-cd Expressive-Weather
-cp local.properties.example local.properties   # Set MAPS_API_KEY
-./gradlew :app:assemblePlayDebug :app:testPlayDebugUnitTest
+git clone https://github.com/keiphotojapan-gif/Reweath.git
+cd Reweath
+python3 tools/verify_architecture.py
+./gradlew :app:testPlayDebugUnitTest :app:testGithubDebugUnitTest
+./gradlew :app:lintPlayDebug :app:assemblePlayDebug :app:assembleGithubDebug
 ```
 
-For full signing and Maps API key restriction instructions, see [**Build & Setup**](docs/BUILD.md).
+See [build documentation](docs/BUILD.md). Debug APKs are available from successful [CI runs](https://github.com/keiphotojapan-gif/Reweath/actions); no verified production release is claimed.
 
----
+## Ownership and license
 
-## License
+Copyright © 2026 keiphotojapan-gif — Reweath original contributions and modifications, licensed under Apache-2.0. Reweath incorporates third-party code from Expressive Weather, AndroidLiquidGlass and design tokens from iOS Design System under their respective licenses. Their original copyright and license notices remain applicable.
 
-Licensed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
+[LICENSE](LICENSE) · [NOTICE](NOTICE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Privacy policy](PRIVACY_POLICY.md) · [Security](SECURITY.md)
+
+Reweath is an unofficial app. For emergency decisions, follow official weather and local authority information.

@@ -1,8 +1,14 @@
 # Third-Party Notices & Attributions
 
-Expressive Weather incorporates third-party open-source software, fonts, icons, and public weather/geospatial datasets. This document lists the applicable licenses and attributions.
+Reweath incorporates third-party open-source software, fonts, icons, and public weather/geospatial datasets. This document lists the applicable licenses and attributions.
 
 ---
+
+## 0. Project copyright and upstream attribution
+
+- Reweath original contributions and modifications: Copyright 2026 keiphotojapan-gif, Apache-2.0.
+- Expressive Weather: Copyright 2026 Expressive Weather Contributors, Apache-2.0. Source adapted from https://github.com/nemy-new/Expressive-Weather.
+- See [NOTICE](NOTICE), [LICENSE](LICENSE), and the unmodified upstream license bundled in the app.
 
 ## 1. Bundled Fonts
 
@@ -137,7 +143,7 @@ DEALINGS IN THE FONT SOFTWARE.
 - **Google Maps**: Map data © Google.
 
 
-## Added for Weather Phase 1
+## Added for Reweath
 - AndroidLiquidGlass (Kyant0): Apache-2.0. Android port of Backdrop source, adjusted for this project. See `third_party/AndroidLiquidGlass-LICENSE.txt`.
 - iOS Design System (Sampaio Tech): MIT. Weather palette, typography and spacing tokens ported to Compose. See `third_party/iOS-design-system-LICENSE.txt`. SF Pro font is not bundled.
 

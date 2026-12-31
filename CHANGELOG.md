@@ -1,8 +1,16 @@
 # Changelog
 
-All notable changes to **Expressive Weather** will be documented in this file.
+All notable changes to **Reweath** will be documented in this file. Upstream Expressive Weather history is retained below for attribution.
 
-## [Unreleased]
+## [Unreleased] — Reweath
+
+- Rebrand the Android project to Reweath.
+- Replace upstream README files and project links; credit Reweath and upstream separately.
+- Stabilize Android CI with explicit SDK setup and a fixed Ubuntu runner.
+
+---
+
+## Upstream Expressive Weather history
 
 ## [0.2.0] - 2026-11-29 (Pre-release)
 

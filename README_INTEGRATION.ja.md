@@ -1,6 +1,6 @@
-# Weather — Phase 1 / 3ソース統合開発版
+# Reweath — Phase 1 / 3ソース統合履歴
 
-このプロジェクトは、ユーザー提供の Expressive Weather、AndroidLiquidGlass (KMP)、iOS Design System の3つを統合したAndroid用の開発スナップショットです。完成品・ビルド済みAPKではありません。名称とアプリIDは仮設定です。
+このプロジェクトは、ユーザー提供の Expressive Weather、AndroidLiquidGlass (KMP)、iOS Design System の3つを統合したAndroid用の開発スナップショットです。完成品・ビルド済みAPKではありません。当時の開発スナップショットです。現在の名称とビルド状態は [README.ja.md](README.ja.md) を参照してください。
 
 ## 構成
 - Expressive Weatherの気象API・観測・レーダー・警報・データ取得層67ファイルはバイト単位で元のまま。既存の画面遷移、通知、ウィジェット、キャッシュ等も基盤として残しています。
@@ -34,4 +34,4 @@
 - 詳細画面・設定・レーダーのUI刷新、全体の安全領域と視認性の検証、出典・欠測・更新日時の管理、規約確認を進める。
 
 ## ライセンス
-元プロジェクトのApache 2.0、およびBackdropのApache 2.0、iOS Design SystemのMITライセンスを保持。`LICENSE`、`third_party/`、`THIRD_PARTY_NOTICES.md`を参照してください。`README.md` と `README.ja.md` は上流資料です。アプリ内のフォント資産は今回同梱していません。
+元プロジェクトのApache 2.0、およびBackdropのApache 2.0、iOS Design SystemのMITライセンスを保持。`LICENSE`、`third_party/`、`THIRD_PARTY_NOTICES.md`を参照してください。現在の `README.md` と `README.ja.md` は Reweath のプロジェクト資料です。アプリ内のフォント資産は今回同梱していません。

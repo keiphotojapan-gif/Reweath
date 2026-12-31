@@ -1,4 +1,4 @@
-# Weather — モジュラーモノリス（Phase 1.1）
+# Reweath — モジュラーモノリス（Phase 1.1）
 
 Phase 1 の Android ソースを基に、1つの APK に複数の Android ライブラリを組み込む構成に移行した。サーバーの追加、アプリ ID の変更、既存の気象提供元の変更は行わない。Play / GitHub の distribution flavor、minSdk 24、targetSdk 36、JDK 17 を維持する。
 

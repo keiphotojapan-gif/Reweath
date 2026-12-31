@@ -1,15 +1,15 @@
 # Privacy Policy / プライバシーポリシー
 
 **Effective Date / 発効日**: 2026-11-29  
-**Application / アプリ名**: Expressive Weather (`io.github.nemynew.expressiveweather`)  
-**Repository & Contact / リポジトリ・連絡先**: https://github.com/nemy-new/Expressive-Weather
+**Application / アプリ名**: Reweath (`io.github.nemynew.expressiveweather`)  
+**Repository & Contact / リポジトリ・連絡先**: https://github.com/keiphotojapan-gif/Reweath
 
 ---
 
 ## English
 
 ### 1. Overview
-Expressive Weather is an open-source weather and severe-weather alert application. The developer **does not operate any proprietary backend server**, **does not require account registration**, **does not collect personal profiles**, and **does not display advertisements or use third-party ad/analytics tracking SDKs**.
+Reweath is an open-source weather and severe-weather alert application. The developer **does not operate any proprietary backend server**, **does not require account registration**, **does not collect personal profiles**, and **does not display advertisements or use third-party ad/analytics tracking SDKs**.
 
 ### 2. Data Accessed and How It Is Used
 
@@ -19,7 +19,7 @@ Expressive Weather is an open-source weather and severe-weather alert applicatio
   - To fetch local weather forecasts, precipitation nowcasts, radar tiles, and official disaster/weather warnings.
   - To resolve human-readable city/municipality names via on-device/OS geocoding (`android.location.Geocoder`).
 - **Background Location (Optional)**:
-  - If you explicitly choose to enable **"Allow all the time"** in Android settings after reviewing the in-app prominent disclosure, Expressive Weather accesses location in the background even when the app is closed or not in use to:
+  - If you explicitly choose to enable **"Allow all the time"** in Android settings after reviewing the in-app prominent disclosure, Reweath accesses location in the background even when the app is closed or not in use to:
     1. Automatically monitor severe weather warnings and disaster alerts (such as JMA Kikikuru, NOAA/NWS, MeteoAlarm, WMO) for your current location as you move.
     2. Keep active precipitation countdown Live Updates accurate as you travel.
     3. Keep home-screen weather widgets and cached forecasts up to date for your current area.
@@ -50,27 +50,28 @@ To deliver weather data, maps, and warnings, the app sends HTTP requests directl
 - **GDACS (UN & European Commission)** (`www.gdacs.org`) — Global disaster alerts
 - **RainViewer** (`api.rainviewer.com`, `tilecache.rainviewer.com`) — Global composite radar tiles
 - **Photon by komoot** (`photon.komoot.io`) — City geocoding search
+- **Open-Meteo spatial data** (`openmeteo.s3.amazonaws.com`) and **Soramame** (`soramame.env.go.jp`) — Wind and air quality fields and Japanese air quality observations.
 - **Google Maps SDK for Android (Google LLC)** — Interactive radar map display. Please note that the Google Maps SDK itself may collect device diagnostics, approximate/precise location, and usage information according to the [Google Privacy Policy](https://policies.google.com/privacy).
 
 ### 4. Data Sharing and Selling
 The developer **never sells, rents, or shares** your personal data for advertising or data-brokerage purposes.
 
 ### 5. Children's Privacy
-Expressive Weather does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction).
+Reweath does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction).
 
 ### 6. Disclaimer (Unofficial Application)
-Expressive Weather is an **unofficial, independent third-party open-source application** and is **not affiliated with, endorsed by, or representing** the Japan Meteorological Agency (JMA), NOAA/NWS, EUMETNET/MeteoAlarm, WMO, GDACS, or any government entity. During emergencies, always follow official announcements from your local authorities.
+Reweath is an **unofficial, independent third-party open-source application** and is **not affiliated with, endorsed by, or representing** the Japan Meteorological Agency (JMA), NOAA/NWS, EUMETNET/MeteoAlarm, WMO, GDACS, or any government entity. During emergencies, always follow official announcements from your local authorities.
 
 ### 7. Changes & Contact
 This policy may be updated as features or data sources change. Questions, privacy requests, or security concerns can be submitted via GitHub Issues at:  
-https://github.com/nemy-new/Expressive-Weather/issues
+https://github.com/keiphotojapan-gif/Reweath/issues
 
 ---
 
 ## 日本語
 
 ### 1. 基本方針
-Expressive Weather はオープンソースの天気予報・防災情報アプリです。開発者は **独自のデータ収集サーバーを運営しておらず**、**アカウント登録・広告配信・行動トラッキング SDK の組み込みは一切行っていません**。
+Reweath はオープンソースの天気予報・防災情報アプリです。開発者は **独自のデータ収集サーバーを運営しておらず**、**アカウント登録・広告配信・行動トラッキング SDK の組み込みは一切行っていません**。
 
 ### 2. 取得する情報と利用目的
 
@@ -110,6 +111,7 @@ Expressive Weather はオープンソースの天気予報・防災情報アプ�
 - **GDACS（国連・欧州委員会）**（国際災害アラート）
 - **RainViewer**（広域複合レーダータイル）
 - **Photon (komoot / OpenStreetMap)**（都市検索）
+- **Open-Meteo 空間データ・環境省そらまめ君**（風・大気質データと日本の観測値）
 - **Google Maps SDK for Android (Google LLC)**（地図表示。SDK 自体が Google の[プライバシーポリシー](https://policies.google.com/privacy)に基づき診断情報・位置情報・利用情報を処理する場合があります）
 
 ### 4. 第三者への販売・広告利用の禁止
@@ -120,4 +122,4 @@ Expressive Weather はオープンソースの天気予報・防災情報アプ�
 
 ### 6. お問い合わせ
 本ポリシーに関するご質問・ご要望は、以下の GitHub リポジトリの Issues よりご連絡ください：  
-https://github.com/nemy-new/Expressive-Weather/issues
+https://github.com/keiphotojapan-gif/Reweath/issues

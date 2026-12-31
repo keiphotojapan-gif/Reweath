@@ -24,8 +24,8 @@
 ## 1. Clone the Repository
 
 ```bash
-git clone https://github.com/nemy-new/Expressive-Weather.git
-cd Expressive-Weather
+git clone https://github.com/keiphotojapan-gif/Reweath.git
+cd Reweath
 ```
 
 ---
@@ -41,7 +41,7 @@ MAPS_API_KEY=YOUR_GOOGLE_MAPS_API_KEY
 You can also pass `MAPS_API_KEY` via environment variable in CI/CD.
 
 > **Security Tip**: In Google Cloud Console → **APIs & Services → Credentials**, restrict your Android API key to:
-> - **Application restriction**: Android apps (`io.github.nemynew.expressiveweather` + your debug/release/Play App Signing SHA-1 certificate fingerprint)
+> - **Application restriction**: Android apps (`jp.keiphoto.weather` + your debug/release/Play App Signing SHA-1 certificate fingerprint)
 > - **API restriction**: **Maps SDK for Android** only
 
 ---
