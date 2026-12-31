@@ -1,5 +1,8 @@
 package io.github.nemynew.expressiveweather.ui.radar
 
+import io.github.nemynew.expressiveweather.ui.components.GlassPlaybackIcon
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -261,7 +264,7 @@ fun RadarCardSection(
         }
     }
 
-    val cardShape = RoundedCornerShape(28.dp)
+    val cardShape = RoundedCornerShape(AppleWeatherTokens.CardRadius)
     Card(
         shape = cardShape,
         colors = CardDefaults.cardColors(containerColor = cardColor),
@@ -475,14 +478,16 @@ fun RadarCardSection(
                     Surface(
                         shape = CircleShape,
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-                        modifier = Modifier.size(28.dp)
+                        modifier = Modifier.size(AppleWeatherTokens.ToolbarControl)
                     ) {
                         IconButton(
                             onClick = { isPlaying = !isPlaying },
                             modifier = Modifier.fillMaxSize()
                         ) {
-                            Icon(
-                                imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                            GlassPlaybackIcon(
+                                isPlaying = isPlaying,
+                                playIcon = Icons.Rounded.PlayArrow,
+                                pauseIcon = Icons.Rounded.Pause,
                                 contentDescription = if (isPlaying) {
                                     when (language) {
                                         AppLanguage.JAPANESE -> "一時停止"
@@ -511,7 +516,7 @@ fun RadarCardSection(
                                     }
                                 },
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(16.dp)
+                                modifier = Modifier.size(20.dp)
                             )
                         }
                     }

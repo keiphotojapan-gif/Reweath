@@ -1,5 +1,8 @@
 package io.github.nemynew.expressiveweather.ui.radar
 
+import io.github.nemynew.expressiveweather.ui.components.GlassPlaybackIcon
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
@@ -2612,16 +2615,16 @@ fun RadarDetailScreen(
         }
     }
 
-    // 押下されたボタンが自然で心地よく伸び（1.35f〜1.45f）、他がわずかに縮む（0.88f〜0.90f）上品な弾性アニメーション
+    // 押下されたボタンが自然で心地よく伸び（1.06f〜1.12f）、他がわずかに縮む（0.97f〜0.98f）上品な弾性アニメーション
     val prevPlaybackWeight by animateFloatAsState(
         targetValue = when (activePlaybackPressedIndex) {
-            0 -> 1.35f
-            1 -> 0.90f
-            2 -> 0.90f
+            0 -> 1.06f
+            1 -> 0.98f
+            2 -> 0.98f
             else -> 1f
         },
         animationSpec = spring(
-            dampingRatio = 0.70f,
+            dampingRatio = Spring.DampingRatioNoBouncy,
             stiffness = 500f
         ),
         label = "PrevPlaybackWeight"
@@ -2629,13 +2632,13 @@ fun RadarDetailScreen(
 
     val playPausePlaybackWeight by animateFloatAsState(
         targetValue = when (activePlaybackPressedIndex) {
-            0 -> 0.88f
-            1 -> 1.45f
-            2 -> 0.88f
-            else -> if (isPlaying) 1.25f else 1.15f
+            0 -> 0.97f
+            1 -> 1.12f
+            2 -> 0.97f
+            else -> if (isPlaying) 1.12f else 1.12f
         },
         animationSpec = spring(
-            dampingRatio = 0.70f,
+            dampingRatio = Spring.DampingRatioNoBouncy,
             stiffness = 500f
         ),
         label = "PlayPausePlaybackWeight"
@@ -2643,13 +2646,13 @@ fun RadarDetailScreen(
 
     val nextPlaybackWeight by animateFloatAsState(
         targetValue = when (activePlaybackPressedIndex) {
-            0 -> 0.90f
-            1 -> 0.90f
-            2 -> 1.35f
+            0 -> 0.98f
+            1 -> 0.98f
+            2 -> 1.06f
             else -> 1f
         },
         animationSpec = spring(
-            dampingRatio = 0.70f,
+            dampingRatio = Spring.DampingRatioNoBouncy,
             stiffness = 500f
         ),
         label = "NextPlaybackWeight"
@@ -3508,7 +3511,7 @@ fun RadarDetailScreen(
 
         // 4. ボトムフローティングコントロール群 (影なし・枠なし・派手な Expressive Color)
         Surface(
-            shape = RoundedCornerShape(32.dp),
+            shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
             color = expressiveCardContainerColor,
             shadowElevation = 0.dp,
             modifier = Modifier
@@ -3533,7 +3536,7 @@ fun RadarDetailScreen(
                 // 左端：レイヤー選択ボタン (56dp)
                 // 中央：時計ピル (枠の高さ56dpで完全に一致、下に現在時刻も記載)
                 // 右端：現在地へ戻るボタン (直径56dpで時計枠の高さと完全に一致)
-                val topControlSize = 56.dp
+                val topControlSize = AppleWeatherTokens.ToolbarControl
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -3542,7 +3545,7 @@ fun RadarDetailScreen(
                     // 【左端】地図レイヤー選択ボタン（直径56dp）
                     Surface(
                         shape = CircleShape,
-                        color = colorScheme.primary,
+                        color = colorScheme.surfaceContainerHighest,
                         shadowElevation = 0.dp,
                         onClick = {
                             val nextOpen = !isSpeedDialOpen
@@ -3566,7 +3569,7 @@ fun RadarDetailScreen(
                                     AppLanguage.RUSSIAN -> "Выбрать слой карты"
                                     AppLanguage.VIETNAMESE -> "Chọn lớp bản đồ"
                                 },
-                                tint = colorScheme.onPrimary,
+                                tint = colorScheme.onSurface,
                                 modifier = Modifier
                                     .size(28.dp)
                                     .graphicsLayer {
@@ -3583,11 +3586,10 @@ fun RadarDetailScreen(
                     ) {
                         Surface(
                             shape = CircleShape,
-                            color = colorScheme.primary,
+                            color = colorScheme.surfaceContainerHighest,
                             shadowElevation = 0.dp,
                             modifier = Modifier
                                 .height(topControlSize)
-                                .m3eBouncyClick(scaleDown = 0.96f) { /* アクション */ }
                         ) {
                             Column(
                                 modifier = Modifier
@@ -3669,8 +3671,8 @@ fun RadarDetailScreen(
                                         "--:--"
                                     },
                                     style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Black,
-                                    color = colorScheme.onPrimary,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = colorScheme.onSurface,
                                     fontSize = 18.sp,
                                     lineHeight = 20.sp,
                                     maxLines = 1,
@@ -3682,14 +3684,14 @@ fun RadarDetailScreen(
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Surface(
                                         shape = CircleShape,
-                                        color = colorScheme.onPrimary,
+                                        color = colorScheme.primaryContainer,
                                         shadowElevation = 0.dp
                                     ) {
                                         Text(
                                             text = badgeLabel,
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Black,
-                                            color = colorScheme.primary,
+                                            color = colorScheme.onPrimaryContainer,
                                             fontSize = 11.sp,
                                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
                                         )
@@ -3788,7 +3790,7 @@ fun RadarDetailScreen(
                     // 【右端】現在地へ戻るボタン（直径56dpで時計枠の高さと完全に一致）
                     Surface(
                         shape = CircleShape,
-                        color = colorScheme.primary,
+                        color = colorScheme.surfaceContainerHighest,
                         shadowElevation = 0.dp,
                         modifier = Modifier
                             .size(topControlSize)
@@ -3811,7 +3813,7 @@ fun RadarDetailScreen(
                                     AppLanguage.RUSSIAN -> "Текущее местоположение"
                                     AppLanguage.VIETNAMESE -> "Vị trí hiện tại"
                                 },
-                                tint = colorScheme.onPrimary,
+                                tint = colorScheme.onSurface,
                                 modifier = Modifier.size(26.dp)
                             )
                         }
@@ -4442,11 +4444,11 @@ fun RadarDetailScreen(
                 if (showPlaybackControls) {
                     Surface(
                         shape = CircleShape,
-                        color = colorScheme.primary,
+                        color = colorScheme.surfaceContainerHighest,
                         shadowElevation = 0.dp,
                         modifier = Modifier
                             .width(playbackContainerWidth)
-                            .height(56.dp)
+                            .height(AppleWeatherTokens.ToolbarHeight)
                     ) {
                         Row(
                             modifier = Modifier
@@ -4457,8 +4459,8 @@ fun RadarDetailScreen(
                         ) {
                             // 左ボタン：前のフレームへ [ ⏪ ]（左端が半円）
                             Surface(
-                                shape = RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp, topEnd = 8.dp, bottomEnd = 8.dp),
-                                color = colorScheme.primaryContainer,
+                                shape = CircleShape,
+                                color = Color.Transparent,
                                 shadowElevation = 0.dp,
                                 modifier = Modifier
                                     .weight(prevPlaybackWeight)
@@ -4514,7 +4516,7 @@ fun RadarDetailScreen(
                                             AppLanguage.RUSSIAN -> "Предыдущий кадр"
                                             AppLanguage.VIETNAMESE -> "Khung hình trước"
                                         },
-                                        tint = colorScheme.onPrimaryContainer,
+                                        tint = colorScheme.onSurface,
                                         modifier = Modifier.size(24.dp)
                                     )
                                 }
@@ -4522,8 +4524,8 @@ fun RadarDetailScreen(
 
                             // 中央ボタン：再生 / 一時停止 [ ▶ / ⏸ ]（角丸四角形）
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = colorScheme.onPrimary,
+                                shape = CircleShape,
+                                color = colorScheme.primaryContainer,
                                 shadowElevation = 0.dp,
                                 modifier = Modifier
                                     .weight(playPausePlaybackWeight)
@@ -4538,8 +4540,10 @@ fun RadarDetailScreen(
                                     }
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                    GlassPlaybackIcon(
+                                        isPlaying = isPlaying,
+                                        playIcon = Icons.Rounded.PlayArrow,
+                                        pauseIcon = Icons.Rounded.Pause,
                                         contentDescription = if (isPlaying) {
                                             when (language) {
                                                 AppLanguage.JAPANESE -> "一時停止"
@@ -4567,16 +4571,16 @@ fun RadarDetailScreen(
                                                 AppLanguage.VIETNAMESE -> "Phát"
                                             }
                                         },
-                                        tint = colorScheme.primary,
-                                        modifier = Modifier.size(28.dp)
+                                        tint = colorScheme.onPrimaryContainer,
+                                        modifier = Modifier.size(24.dp)
                                     )
                                 }
                             }
 
                             // 右ボタン：次のフレームへ [ ⏩ ]（右端が半円）
                             Surface(
-                                shape = RoundedCornerShape(topStart = 8.dp, bottomStart = 8.dp, topEnd = 24.dp, bottomEnd = 24.dp),
-                                color = colorScheme.primaryContainer,
+                                shape = CircleShape,
+                                color = Color.Transparent,
                                 shadowElevation = 0.dp,
                                 modifier = Modifier
                                     .weight(nextPlaybackWeight)
@@ -4632,7 +4636,7 @@ fun RadarDetailScreen(
                                             AppLanguage.RUSSIAN -> "Следующий кадр"
                                             AppLanguage.VIETNAMESE -> "Khung hình tiếp theo"
                                         },
-                                        tint = colorScheme.onPrimaryContainer,
+                                        tint = colorScheme.onSurface,
                                         modifier = Modifier.size(24.dp)
                                     )
                                 }
@@ -5105,7 +5109,7 @@ fun RadarDetailScreen(
                 sheetState = sheetState,
                 containerColor = expressiveCardContainerColor,
                 contentColor = colorScheme.onSurface,
-                shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+                shape = RoundedCornerShape(topStart = AppleWeatherTokens.CardRadius, topEnd = AppleWeatherTokens.CardRadius)
             ) {
                 Column(
                     modifier = Modifier
@@ -5504,7 +5508,7 @@ fun RadarDetailScreen(
                 sheetState = sheetState,
                 containerColor = expressiveCardContainerColor,
                 contentColor = colorScheme.onSurface,
-                shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+                shape = RoundedCornerShape(topStart = AppleWeatherTokens.CardRadius, topEnd = AppleWeatherTokens.CardRadius)
             ) {
                 Column(
                     modifier = Modifier
