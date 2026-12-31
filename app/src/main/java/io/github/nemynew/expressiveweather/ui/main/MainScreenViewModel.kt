@@ -3,6 +3,10 @@ package io.github.nemynew.expressiveweather.ui.main
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.nemynew.expressiveweather.data.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -75,8 +79,11 @@ data class WeatherUiState(
 
 class MainScreenViewModel(
     private val repository: WeatherRepository = WeatherRepository(),
-    private val locationProvider: CurrentLocationProvider? = null
-) : ViewModel() {
+    private val locationProvider: CurrentLocationProvider? = null,
+    scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+    private val weatherStream: (City) -> Flow<WeatherStreamResult> = repository::getWeatherStream,
+    private val refreshWeatherData: suspend (City) -> WeatherData = repository::refresh
+) : ViewModel(scope) {
 
     private val _uiState = MutableStateFlow(
         WeatherUiState(
@@ -926,7 +933,7 @@ class MainScreenViewModel(
             // 他画面選択中であってもLive Updates通知がアクティブな場合は、現在地移動に伴い即座にナウキャストを再取得して追従
             viewModelScope.launch {
                 try {
-                    val weather = repository.refresh(city)
+                    val weather = refreshWeatherData(city)
                     val nowcast = weather.precipitationNowcast
                     repository.context?.let { ctx ->
                         if (_uiState.value.isLiveAlertNotificationEnabled &&
@@ -1059,7 +1066,7 @@ class MainScreenViewModel(
                     } else currentCity
                 } else currentCity
 
-                val data = repository.refresh(targetCity)
+                val data = refreshWeatherData(targetCity)
                 val targetKey = LocationKeyNormalizer.normalize(targetCity.latitude, targetCity.longitude)
                 _uiState.update { current ->
                     val currentKey = LocationKeyNormalizer.normalize(current.selectedCity.latitude, current.selectedCity.longitude)
@@ -1148,7 +1155,7 @@ class MainScreenViewModel(
     private fun observeWeatherForCity(city: City) {
         weatherStreamJob?.cancel()
         weatherStreamJob = viewModelScope.launch {
-            repository.getWeatherStream(city).collect { result ->
+            weatherStream(city).collect { result ->
                 when (result) {
                     is WeatherStreamResult.Loading -> {
                         _uiState.update { current ->

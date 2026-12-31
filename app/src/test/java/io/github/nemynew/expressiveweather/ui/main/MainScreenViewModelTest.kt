@@ -9,11 +9,16 @@ import io.github.nemynew.expressiveweather.data.JmaLayerType
 import io.github.nemynew.expressiveweather.data.WeatherCondition
 import io.github.nemynew.expressiveweather.data.WeatherRepository
 import io.github.nemynew.expressiveweather.data.isAllowedJapanRadarLayer
-import kotlinx.coroutines.Dispatchers
+import io.github.nemynew.expressiveweather.data.WeatherStreamResult
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -27,10 +32,13 @@ class MainScreenViewModelTest {
 
     private var repository = WeatherRepository()
     private lateinit var viewModelStore: ViewModelStore
+    private lateinit var scopeJob: Job
+    private lateinit var testScope: CoroutineScope
 
     @Before
     fun setUp() {
-        Dispatchers.setMain(UnconfinedTestDispatcher())
+        scopeJob = SupervisorJob()
+        testScope = CoroutineScope(scopeJob + UnconfinedTestDispatcher())
         viewModelStore = ViewModelStore()
         MainScreenViewModel.staticGlobalAlertsOverride.value = null
         MainScreenViewModel.staticNowcastOverride.value = null
@@ -41,19 +49,36 @@ class MainScreenViewModelTest {
     @After
     fun tearDown() {
         viewModelStore.clear()
+        // Finish cancellation before resetting shared test state. No global Main override.
+        runBlocking { scopeJob.cancelAndJoin() }
         MainScreenViewModel.staticGlobalAlertsOverride.value = null
         MainScreenViewModel.staticNowcastOverride.value = null
-        Dispatchers.resetMain()
     }
 
     private fun createViewModel(): MainScreenViewModel {
         val factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return MainScreenViewModel(repository) as T
+                // These are ViewModel unit tests: avoid real HTTP and IO dispatcher races.
+                return MainScreenViewModel(
+                    repository = repository,
+                    scope = testScope,
+                    weatherStream = { flow { emit(WeatherStreamResult.Loading); awaitCancellation() } },
+                    refreshWeatherData = { awaitCancellation() }
+                ) as T
             }
         }
         return ViewModelProvider(viewModelStore, factory)[MainScreenViewModel::class.java]
+    }
+
+    @Test
+    fun clearingViewModel_cancelsInjectedScope() {
+        createViewModel()
+        assertTrue(scopeJob.isActive)
+        viewModelStore.clear()
+        runBlocking { scopeJob.join() }
+        assertTrue(scopeJob.isCancelled)
+        assertTrue(scopeJob.isCompleted)
     }
 
     @Test
