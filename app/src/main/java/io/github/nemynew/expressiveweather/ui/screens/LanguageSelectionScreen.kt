@@ -1,5 +1,9 @@
 package io.github.nemynew.expressiveweather.ui.screens
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
+import io.github.nemynew.expressiveweather.ui.components.WeatherNavigationBack
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -100,26 +104,10 @@ fun LanguageSelectionScreen(
                     .padding(top = 4.dp, bottom = 28.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // 円形バックボタン（タップ領域を確保しつつソフトな背景）
-                Box(
-                    modifier = Modifier
-                        .size(46.dp)
-                        .clip(CircleShape)
-                        .background(colorScheme.onSurface.copy(alpha = 0.08f))
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = ripple(),
-                            onClick = onBack
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = "Back",
-                        tint = colorScheme.onSurface,
-                        modifier = Modifier.size(22.dp)
-                    )
-                }
+                WeatherNavigationBack(
+                    contentDescription = "Back",
+                    onBack = onBack
+                )
 
                 Spacer(modifier = Modifier.width(18.dp))
 
@@ -144,7 +132,7 @@ fun LanguageSelectionScreen(
 
             // 現在選択されている言語のカード
             Surface(
-                shape = RoundedCornerShape(26.dp),
+                shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
                 color = colorScheme.surfaceContainer,
                 tonalElevation = 0.dp,
                 modifier = Modifier.fillMaxWidth()

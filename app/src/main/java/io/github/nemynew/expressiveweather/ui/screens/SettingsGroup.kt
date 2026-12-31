@@ -1,5 +1,7 @@
 package io.github.nemynew.expressiveweather.ui.screens
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -29,10 +31,10 @@ enum class ConnectedCardPosition {
     Bottom;
 
     fun toShape(): RoundedCornerShape = when (this) {
-        Single -> RoundedCornerShape(28.dp)
-        Top -> RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomStart = 4.dp, bottomEnd = 4.dp)
-        Middle -> RoundedCornerShape(4.dp)
-        Bottom -> RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp, bottomStart = 28.dp, bottomEnd = 28.dp)
+        Single -> RoundedCornerShape(AppleWeatherTokens.CardRadius)
+        Top -> RoundedCornerShape(topStart = AppleWeatherTokens.CardRadius, topEnd = AppleWeatherTokens.CardRadius, bottomStart = 0.dp, bottomEnd = 0.dp)
+        Middle -> RoundedCornerShape(0.dp)
+        Bottom -> RoundedCornerShape(topStart = 0.dp, topEnd = 0.dp, bottomStart = AppleWeatherTokens.CardRadius, bottomEnd = AppleWeatherTokens.CardRadius)
     }
 }
 
@@ -47,7 +49,7 @@ fun Android15CardGroup(
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(3.dp)
+        verticalArrangement = Arrangement.spacedBy(1.dp)
     ) {
         content()
     }
@@ -90,7 +92,8 @@ fun Android15SettingsCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 15.dp),
+                .heightIn(min = 56.dp)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             leadingContent()
@@ -104,11 +107,11 @@ fun Android15SettingsCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium.copy(
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Medium
                     ),
                     color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 if (!subtitle.isNullOrBlank()) {
@@ -155,8 +158,8 @@ fun Android15SettingsCard(
         leadingContent = {
             Box(
                 modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
+                    .size(36.dp)
+                    .clip(RoundedCornerShape(10.dp))
                     .background(iconBackgroundColor),
                 contentAlignment = Alignment.Center
             ) {

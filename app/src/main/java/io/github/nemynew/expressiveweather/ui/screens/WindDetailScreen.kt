@@ -1,5 +1,9 @@
 package io.github.nemynew.expressiveweather.ui.screens
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
+import io.github.nemynew.expressiveweather.ui.components.WeatherNavigationBack
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -228,32 +232,14 @@ fun WindDetailScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .statusBarsPadding()
-                                .padding(horizontal = 16.dp, vertical = 10.dp),
+                                .padding(horizontal = AppleWeatherTokens.ScreenInset, vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             // 戻るボタン
-                            Surface(
-                                shape = CircleShape,
-                                color = getDetailCardColor(
-                                    isDark = isDark,
-                                    colorScheme = themeColorScheme,
-                                    alpha = if (isDark) 0.78f else 0.80f
-                                ),
-                                modifier = Modifier
-                                    .size(44.dp)
-                                    .m3eBouncyClick(scaleDown = 0.88f, overshootScale = 1.12f) {
-                                        onBack()
-                                    }
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                        contentDescription = strings.close,
-                                        tint = MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                }
-                            }
+                            WeatherNavigationBack(
+                                contentDescription = strings.close,
+                                onBack = onBack
+                            )
 
                             Spacer(modifier = Modifier.width(14.dp))
 
@@ -262,7 +248,7 @@ fun WindDetailScreen(
                                 Text(
                                     text = strings.windDetailsTitle,
                                     fontFamily = GoogleSansFlex,
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.SemiBold,
                                     fontSize = 20.sp,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -348,9 +334,9 @@ fun WindDetailScreen(
                                 }
                             }
                             .verticalScroll(scrollState)
-                            .padding(horizontal = 20.dp, vertical = 6.dp)
+                            .padding(horizontal = AppleWeatherTokens.ScreenInset, vertical = 6.dp)
                             .navigationBarsPadding(),
-                        verticalArrangement = Arrangement.spacedBy(18.dp)
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         // --- 1. ヒーローセクション: リアルタイム回転コンパス & 風速・突風メーター ---
                         HeroWindSection(
@@ -431,7 +417,7 @@ private fun HeroWindSection(
     )
 
     Surface(
-        shape = RoundedCornerShape(32.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         color = getDetailCardColor(colorScheme = colorScheme),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -606,7 +592,7 @@ private fun HourlyWindForecastSection(
     val colorScheme = MaterialTheme.colorScheme
 
     Surface(
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         color = getDetailCardColor(colorScheme = colorScheme),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -755,7 +741,7 @@ private fun DailyWindForecastSection(
     val maxGustOverall = (dailyWind.maxOfOrNull { it.windGustsMaxMs } ?: 12.0).coerceAtLeast(6.0)
 
     Surface(
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         color = getDetailCardColor(colorScheme = colorScheme),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -910,7 +896,7 @@ private fun BeaufortAndLifeInsightsSection(
     val descText = beaufort.getDescription(language)
 
     Surface(
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         color = getDetailCardColor(colorScheme = colorScheme),
         modifier = Modifier.fillMaxWidth()
     ) {

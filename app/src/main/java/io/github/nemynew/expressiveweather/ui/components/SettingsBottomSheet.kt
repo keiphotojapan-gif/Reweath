@@ -1,5 +1,13 @@
 package io.github.nemynew.expressiveweather.ui.components
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
+import androidx.compose.foundation.verticalScroll
+
+import androidx.compose.foundation.rememberScrollState
+
+import androidx.compose.foundation.layout.heightIn
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -102,7 +110,7 @@ fun SettingsBottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        shape = RoundedCornerShape(topStart = AppleWeatherTokens.CardRadius, topEnd = AppleWeatherTokens.CardRadius),
         containerColor = colorScheme.surfaceContainer,
         contentColor = colorScheme.onSurface,
         dragHandle = {
@@ -116,14 +124,15 @@ fun SettingsBottomSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
                 .padding(bottom = 24.dp)
         ) {
             // 見出し「設定」（28sp、onSurface、行間約1.36倍）
             Text(
                 text = if (currentLanguage == AppLanguage.JAPANESE) "設定" else strings.settingsTitle,
-                fontSize = 28.sp,
-                lineHeight = 38.sp,
-                fontWeight = FontWeight.Bold,
+                fontSize = 26.sp,
+                lineHeight = 34.sp,
+                fontWeight = FontWeight.SemiBold,
                 color = colorScheme.onSurface,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
             )
@@ -137,20 +146,20 @@ fun SettingsBottomSheet(
                 // 上の3つのグループ（一般設定、外観設定、情報ソース）
                 Column(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                    verticalArrangement = Arrangement.spacedBy(1.dp)
                 ) {
                     val topShape = RoundedCornerShape(
-                        topStart = 28.dp,
-                        topEnd = 28.dp,
-                        bottomStart = 8.dp,
-                        bottomEnd = 8.dp
+                        topStart = AppleWeatherTokens.CardRadius,
+                        topEnd = AppleWeatherTokens.CardRadius,
+                        bottomStart = 0.dp,
+                        bottomEnd = 0.dp
                     )
-                    val middleShape = RoundedCornerShape(8.dp)
+                    val middleShape = RoundedCornerShape(0.dp)
                     val bottomShape = RoundedCornerShape(
-                        topStart = 8.dp,
-                        topEnd = 8.dp,
-                        bottomStart = 28.dp,
-                        bottomEnd = 28.dp
+                        topStart = 0.dp,
+                        topEnd = 0.dp,
+                        bottomStart = AppleWeatherTokens.CardRadius,
+                        bottomEnd = AppleWeatherTokens.CardRadius
                     )
 
                     // 項目 1: 「一般設定」（テーマprimaryContainer色、末尾に＞）
@@ -256,7 +265,7 @@ fun SettingsBottomSheet(
                         iconBackground = colorScheme.surfaceContainerHighest,
                         iconTint = colorScheme.primary,
                         trailingIcon = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                        shape = RoundedCornerShape(28.dp),
+                        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
                         onClick = {
                             coroutineScope.launch {
                                 sheetState.hide()
@@ -297,7 +306,7 @@ private fun SettingsPopupListItem(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .height(72.dp)
+            .heightIn(min = 64.dp)
             .clip(shape)
             .clickable(
                 interactionSource = interactionSource,
@@ -310,15 +319,15 @@ private fun SettingsPopupListItem(
     ) {
         Row(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 16.dp),
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             // 先頭アイコン: 24dp（テーマのロールカラーに基づいた 40dp の円の上）
             Box(
                 modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
+                    .size(36.dp)
+                    .clip(RoundedCornerShape(10.dp))
                     .background(iconBackground),
                 contentAlignment = Alignment.Center
             ) {
@@ -326,7 +335,7 @@ private fun SettingsPopupListItem(
                     imageVector = leadingIcon,
                     contentDescription = null,
                     tint = iconTint,
-                    modifier = Modifier.size(24.dp)
+                    modifier = Modifier.size(20.dp)
                 )
             }
 
@@ -351,7 +360,7 @@ private fun SettingsPopupListItem(
                         style = MaterialTheme.typography.bodyMedium,
                         color = colorScheme.onSurfaceVariant,
                         lineHeight = 18.sp,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
@@ -364,7 +373,7 @@ private fun SettingsPopupListItem(
                     imageVector = trailingIcon,
                     contentDescription = null,
                     tint = colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(24.dp)
+                    modifier = Modifier.size(20.dp)
                 )
             }
         }

@@ -1,5 +1,8 @@
 package io.github.nemynew.expressiveweather.ui.components
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -181,14 +184,14 @@ fun DetailScaffold(
                     modifier = Modifier
                         .fillMaxWidth()
                         .statusBarsPadding()
-                        .padding(horizontal = 20.dp, vertical = 14.dp),
+                        .padding(horizontal = AppleWeatherTokens.ScreenInset, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Surface(
                         shape = CircleShape,
                         color = MaterialTheme.colorScheme.surfaceContainerHigh,
                         modifier = Modifier
-                            .size(44.dp)
+                            .size(AppleWeatherTokens.ToolbarControl)
                             .m3eBouncyClick(onClick = onBack)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
@@ -267,32 +270,14 @@ fun DetailScaffold(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .statusBarsPadding()
-                                .padding(horizontal = 16.dp, vertical = 10.dp),
+                                .padding(horizontal = AppleWeatherTokens.ScreenInset, vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             // 戻るボタン
-                            Surface(
-                                shape = CircleShape,
-                                color = getDetailCardColor(
-                                    isDark = isDark,
-                                    colorScheme = themeColorScheme,
-                                    alpha = if (isDark) 0.78f else 0.80f
-                                ),
-                                modifier = Modifier
-                                    .size(44.dp)
-                                    .m3eBouncyClick(scaleDown = 0.88f, overshootScale = 1.12f) {
-                                        onBack()
-                                    }
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                        contentDescription = strings.close,
-                                        tint = MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                }
-                            }
+                            WeatherNavigationBack(
+                                contentDescription = strings.close,
+                                onBack = onBack
+                            )
 
                             Spacer(modifier = Modifier.width(14.dp))
 
@@ -301,7 +286,7 @@ fun DetailScaffold(
                                 Text(
                                     text = title,
                                     fontFamily = GoogleSansFlex,
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.SemiBold,
                                     fontSize = 20.sp,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -347,9 +332,9 @@ fun DetailScaffold(
                                 }
                             }
                             .verticalScroll(scrollState)
-                            .padding(horizontal = 20.dp, vertical = 6.dp)
+                            .padding(horizontal = AppleWeatherTokens.ScreenInset, vertical = 6.dp)
                             .navigationBarsPadding(),
-                        verticalArrangement = Arrangement.spacedBy(18.dp)
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         content()
                         if (metricType != null) {

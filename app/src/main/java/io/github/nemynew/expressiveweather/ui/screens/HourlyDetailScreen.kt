@@ -1,5 +1,9 @@
 package io.github.nemynew.expressiveweather.ui.screens
 
+import io.github.nemynew.expressiveweather.theme.AppleWeatherTokens
+
+import io.github.nemynew.expressiveweather.ui.components.WeatherNavigationBack
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -406,23 +410,12 @@ private fun HourlyTopBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = AppleWeatherTokens.ScreenInset, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         // 戻るボタン
-        Surface(
-            shape = CircleShape,
-            color = getDetailCardColor(colorScheme = colorScheme, alpha = 0.78f),
-            modifier = Modifier
-                .size(44.dp)
-                .m3eBouncyClick(scaleDown = 0.88f, overshootScale = 1.12f) {
-                    onBack()
-                }
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = when (language) {
+        WeatherNavigationBack(
+            contentDescription = when (language) {
                         AppLanguage.JAPANESE -> "戻る"
                         AppLanguage.KOREAN -> "뒤로"
                         AppLanguage.SIMPLIFIED_CHINESE, AppLanguage.TRADITIONAL_CHINESE -> "返回"
@@ -433,11 +426,8 @@ private fun HourlyTopBar(
                         AppLanguage.RUSSIAN -> "Назад"
                         AppLanguage.VIETNAMESE -> "Quay lại"
                     },
-                    tint = colorScheme.onSurface,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
-        }
+            onBack = onBack
+        )
 
         Spacer(modifier = Modifier.width(14.dp))
 
@@ -457,7 +447,7 @@ private fun HourlyTopBar(
                     AppLanguage.VIETNAMESE -> "Dự báo 24 giờ"
                 },
                 fontFamily = GoogleSansFlex,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 fontSize = 20.sp,
                 color = colorScheme.onSurface
             )
@@ -486,7 +476,7 @@ private fun SelectedHourHeroCard(
     val cardColor = getDetailCardColor(colorScheme = colorScheme)
 
     Card(
-        shape = RoundedCornerShape(32.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         colors = CardDefaults.cardColors(containerColor = cardColor),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier.fillMaxWidth()
@@ -736,7 +726,7 @@ private fun HourlyInteractiveTimelineCard(
     val cardColor = getDetailCardColor(colorScheme = colorScheme)
 
     Card(
-        shape = RoundedCornerShape(32.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         colors = CardDefaults.cardColors(containerColor = cardColor),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier.fillMaxWidth()
@@ -1467,7 +1457,7 @@ private fun HourlyBreakdownListCard(
     val cardColor = getDetailCardColor(colorScheme = colorScheme)
 
     Card(
-        shape = RoundedCornerShape(32.dp),
+        shape = RoundedCornerShape(AppleWeatherTokens.CardRadius),
         colors = CardDefaults.cardColors(containerColor = cardColor),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier.fillMaxWidth()
