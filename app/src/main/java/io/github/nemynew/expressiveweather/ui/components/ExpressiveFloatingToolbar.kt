@@ -263,6 +263,7 @@ fun ExpressiveFloatingToolbar(
         contentAlignment = Alignment.BottomCenter
     ) {
         val totalWidth = maxWidth
+        val availableToolbarHeight = maxHeight
         val fabSize = AppleWeatherTokens.ToolbarHeight
         val spacing = AppleWeatherTokens.ToolbarGap
         val settingsReveal by animateFloatAsState(
@@ -518,7 +519,7 @@ fun ExpressiveFloatingToolbar(
                             // 3. 最近検索した項目（最大2件）
                             val configuration = LocalConfiguration.current
                             val maxPopupHeight = (configuration.screenHeightDp.dp * 0.72f)
-                                .coerceIn(0.dp, 600.dp).coerceAtMost(maxHeight)
+                                .coerceIn(0.dp, 600.dp).coerceAtMost(availableToolbarHeight)
 
                             Column(
                                 modifier = Modifier
